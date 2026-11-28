@@ -1,0 +1,7 @@
+{
+  "appId": "jp.monee.app",
+  "appName": "monee.",
+  "webDir": "www",
+  "android": { "backgroundColor": "#F7F8F4" },
+  "ios": { "backgroundColor": "#F7F8F4", "contentInset": "never" }
+}

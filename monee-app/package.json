@@ -1,0 +1,21 @@
+{
+  "name": "monee-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "monee. をスマホアプリにする（Capacitor）。画面のコードは ../monee を共有する",
+  "scripts": {
+    "build": "node scripts/build-www.mjs",
+    "emulators": "firebase emulators:start --only auth,firestore --project demo-monee",
+    "test": "node tests/sync.js"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/ios": "^7.6.11",
+    "firebase": "^11.10.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
+    "firebase-tools": "^14.27.0"
+  }
+}

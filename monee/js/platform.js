@@ -3,7 +3,9 @@
 async function cap(n){try{return window.claude?.use?await window.claude.use(n):null}catch(e){return null}}
 async function boot(){
   render();
-  const [db,user,sample,assets,downloads]=await Promise.all(['db','user','sample','assets','downloads'].map(cap));
+  // 保存先：アプリ版は window.MONEE_STORE（monee-app）がログインのあとで用意する。なければ claude.ai のページの保存先
+  const caps=window.MONEE_STORE?await window.MONEE_STORE.open():Object.fromEntries(await Promise.all(['db','user','sample','assets','downloads'].map(async n=>[n,await cap(n)])));
+  const {db,user,sample=null,assets=null,downloads=null}=caps;
   Object.assign(S,{db,user,sample,assets,downloads});
   if(user){try{S.canWrite=await user.can('data.write')}catch(e){}}
   if(!db){S.fatal='nodb';render();return}
@@ -72,7 +74,9 @@ function render(){
   navHTML();
   const v=$('#view');const r=S.route;
   let html='';
-  if(S.fatal)html=fatalView();
+  document.body.classList.toggle('gated',!!S.gate); // ログイン前はメニューを隠す
+  if(S.gate)html=S.gate();
+  else if(S.fatal)html=fatalView();
   else if(r==='home')html=homeView();
   else if(r==='history')html=historyView();
   else if(r==='add')html=addView();
@@ -89,6 +93,7 @@ function render(){
   if(key){const n=document.getElementById(key);if(n){n.focus({preventScroll:true});if(sel)try{n.setSelectionRange(...sel)}catch(e){}}}
   if(lastRoute!==r){window.scrollTo(0,0);lastRoute=r;if(r==='add-chat')requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}else window.scrollTo(0,sy);
   if(r==='add-manual'||r==='add-scan')updateDerived();
+  window.MONEE_STORE?.afterRender?.(); // アプリ版：ウィジェットに出す要約を更新する
   if(changed&&r==='add-manual'&&S.form&&!S.form.editId&&!S.form.amount)requestAnimationFrame(()=>$('#f-amount')?.focus({preventScroll:true}));
 }
 function fatalView(){

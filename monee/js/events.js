@@ -126,7 +126,7 @@ function onHash(){const h=location.hash.slice(1);const r=ROUTES.includes(h)?h:'h
   if(r==='add-manual'&&!S.form)S.form=blankForm();
   S.route=r;closeSheet();render();$('#main').focus({preventScroll:true})}
 window.addEventListener('hashchange',onHash);
-const net=()=>{S.online=navigator.onLine;const o=$('#offline');o.hidden=S.online;o.innerHTML=S.online?'':`${ic('cloudoff','sm')}オフラインです。接続が戻るまで保存できません。`};
+const net=()=>{S.online=navigator.onLine;const o=$('#offline');o.hidden=S.online;o.innerHTML=S.online?'':`${ic('cloudoff','sm')}${window.MONEE_STORE?.offlineOK?'オフラインです。記録はこの端末に保存され、つながったら同期します。':'オフラインです。接続が戻るまで保存できません。'}`};
 window.addEventListener('online',net);window.addEventListener('offline',net);net();
 S.route=ROUTES.includes(location.hash.slice(1))?location.hash.slice(1):'home';
 boot();
