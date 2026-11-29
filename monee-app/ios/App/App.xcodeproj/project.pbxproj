@@ -15,6 +15,9 @@
 		504EC30F1FED79650016851F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 504EC30E1FED79650016851F /* Assets.xcassets */; };
 		504EC3121FED79650016851F /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 504EC3101FED79650016851F /* LaunchScreen.storyboard */; };
 		50B271D11FEDC1A000F3C39B /* public in Resources */ = {isa = PBXBuildFile; fileRef = 50B271D01FEDC1A000F3C39B /* public */; };
+		4F725131FF3500F1021C6546 /* MoneeShared.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EB30213A45CCAC4755D7E84 /* MoneeShared.swift */; };
+		4EDDB95C031C83DE0CE5B95D /* MoneeWidgetPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF9AB132C31F1C86FA926615 /* MoneeWidgetPlugin.swift */; };
+		B057867B8055CCB3A0308BCA /* MoneeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 340F4AC5B80A54F8828AF807 /* MoneeViewController.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -28,6 +31,9 @@
 		504EC3131FED79650016851F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		50B271D01FEDC1A000F3C39B /* public */ = {isa = PBXFileReference; lastKnownFileType = folder; path = public; sourceTree = "<group>"; };
 		958DCC722DB07C7200EA8C5F /* debug.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = debug.xcconfig; path = ../debug.xcconfig; sourceTree = SOURCE_ROOT; };
+		5EB30213A45CCAC4755D7E84 /* MoneeShared.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoneeShared.swift; sourceTree = "<group>"; };
+		FF9AB132C31F1C86FA926615 /* MoneeWidgetPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoneeWidgetPlugin.swift; sourceTree = "<group>"; };
+		340F4AC5B80A54F8828AF807 /* MoneeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoneeViewController.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -64,6 +70,9 @@
 			children = (
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
 				504EC3071FED79650016851F /* AppDelegate.swift */,
+				340F4AC5B80A54F8828AF807 /* MoneeViewController.swift */,
+				FF9AB132C31F1C86FA926615 /* MoneeWidgetPlugin.swift */,
+				5EB30213A45CCAC4755D7E84 /* MoneeShared.swift */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -156,6 +165,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
+				B057867B8055CCB3A0308BCA /* MoneeViewController.swift in Sources */,
+				4EDDB95C031C83DE0CE5B95D /* MoneeWidgetPlugin.swift in Sources */,
+				4F725131FF3500F1021C6546 /* MoneeShared.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
