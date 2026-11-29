@@ -80,6 +80,19 @@ function expect(c, m) { if (!c) throw new Error(m); }
     await A2.pg.fill('#lg-email', 'a@example.com'); await A2.pg.fill('#lg-pass', 'wrongpass'); await A2.pg.click('#loginform button[type=submit]');
     expect(await until(() => A2.pg.textContent('#view').then((t) => t.includes('パスワードが違います'))), 'エラーが出ない');
   });
+  await step('ページ版のバックアップ（JSON）をアプリで戻せる', async () => {
+    const backup = JSON.stringify({ app: 'monee.', version: 2, exportedAt: new Date().toISOString(), settings: { budget: 60000, name: 'テスト' },
+      transactions: [
+        { id: 'old1', type: 'expense', status: 'confirmed', amount: 7360, date: '2026-11-01', merchant: '買い物', category: 'other', method: 'クレジットカード', items: [], updatedAt: '2026-11-07T07:15:00.000Z' },
+        { id: 'old2', type: 'expense', status: 'confirmed', amount: 456, date: '2026-11-01', merchant: 'スターバックス', category: 'cafe', method: '', items: [], tax: 33, updatedAt: '2026-11-07T07:08:00.000Z' },
+      ], gaman: [{ id: 'g1', name: 'お菓子', amount: 300, date: '2026-11-20', status: 'pending' }], days: { '2026-11-10': { zero: true } } });
+    await B.pg.evaluate(() => { location.hash = '#settings'; }); await sleep(200);
+    await B.pg.click('[data-act="restore"]'); await sleep(100);
+    await B.pg.evaluate((t) => previewRestore(new File([t], 'monee.json')), backup); await sleep(200);
+    await B.pg.check('#rs-settings'); await B.pg.click('[data-act="rsok"]');
+    expect(await until(() => B.pg.evaluate(() => S.txns.filter((t) => t.id === 'old1' || t.id === 'old2').length === 2)), '記録が戻らない');
+    expect(await until(() => B.pg.evaluate(() => S.skips.length === 1 && dayState('2026-11-10') === 'zero' && settings().budget === 60000)), 'がまん・0円の日・設定が戻らない');
+  });
   for (const d of [A, A2, B]) if (d.pg.errors.length) results.push('✗ JSエラー: ' + [...new Set(d.pg.errors)].join(' / '));
   await b.close(); server.close();
   console.log(results.join('\n'));
