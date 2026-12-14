@@ -8,7 +8,7 @@ function budgetCard(){
   const left=b-exp;const daysLeft=m.b.getDate()-new Date().getDate()+1;
   return `<section class="card budget ${over?'over':warn?'warn':''} enter" aria-labelledby="bh">
     <div class="between"><h2 class="label" id="bh" style="margin:0;font-size:13px">${over?'今月の予算を超過':'今月の残り予算'}</h2>${over?`<span class="pill danger">${ic('alert','sm')}超過</span>`:warn?`<span class="pill warn">${ic('alert','sm')}${Math.round(pct)}%使用</span>`:`<span class="pill">${Math.round(pct)}%使用</span>`}</div>
-    <div class="big num">${over?`${yen(-left)} <span style="font-size:16px;font-weight:600">オーバー</span>`:yen(left)}</div>
+    <div class="big num"><span data-count="${Math.abs(left)}" data-key="budget-left">${yen(Math.abs(left))}</span>${over?' <span style="font-size:16px;font-weight:600">オーバー</span>':''}</div>
     <div class="bar" role="progressbar" aria-label="予算の使用率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(pct))}" aria-valuetext="${Math.round(pct)}%"><i style="width:${clamp(pct,0,100)}%"></i></div>
     <div class="between sub num"><span>使った金額 ${yen(exp)}</span><span>予算 ${yen(b)}</span></div>
     ${!over&&left>0&&daysLeft>0?`<div class="sub" style="margin-top:6px">残り${daysLeft}日・1日あたり約 <span class="num">${yen(Math.floor(left/daysLeft))}</span></div>`:''}
@@ -37,7 +37,7 @@ function todayQuestion(){ // 問いかけは1つだけ。①昨日の記録 ②�
 }
 function homeView(){
   const st=settings();const d=new Date();
-  const head=`<div class="topbar"><span class="logo">monee.</span></div><div style="margin-bottom:16px"><div class="sub">${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}）</div><h1 class="h">${greet()}${st.name?`、${esc(st.name)}さん`:''}</h1></div>`;
+  const head=`<div class="topbar"><span class="logo">monee.</span></div><div class="band" aria-hidden="true"><span>a little period on mindless spending</span><span>a little period on mindless spending</span></div><div style="margin-bottom:16px"><div class="sub">${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}）</div><h1 class="h">${greet()}${st.name?`、${esc(st.name)}さん`:''}</h1></div>`;
   if(!ready()&&!S.txns.length)return head+slowNote()+skeleton();
   return head+slowNote()+dotHero()+`<div class="homegrid"><div>${budgetCard()}</div><div class="stack">${quickCard()}${todayQuestion()}</div></div>`;
 }

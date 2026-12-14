@@ -93,6 +93,7 @@ function render(){
   if(key){const n=document.getElementById(key);if(n){n.focus({preventScroll:true});if(sel)try{n.setSelectionRange(...sel)}catch(e){}}}
   if(lastRoute!==r){window.scrollTo(0,0);lastRoute=r;if(r==='add-chat')requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight))}else window.scrollTo(0,sy);
   if(r==='add-manual'||r==='add-scan')updateDerived();
+  runCounts();
   window.MONEE_STORE?.afterRender?.(); // アプリ版：ウィジェットに出す要約を更新する
   if(changed&&r==='add-manual'&&S.form&&!S.form.editId&&!S.form.amount)requestAnimationFrame(()=>$('#f-amount')?.focus({preventScroll:true}));
 }
