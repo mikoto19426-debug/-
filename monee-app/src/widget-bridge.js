@@ -1,6 +1,6 @@
 "use strict";
 /* ウィジェットとの橋渡し（アプリ版だけで読み込む）。
-   アプリ → ウィジェット：要約（残り予算・ドットのひとこと・いつもの・今日の状態）を端末に保存する。
+   アプリ → ウィジェット：要約（残り予算・お知らせ・いつもの・今日の状態）を端末に保存する。
    ウィジェット → アプリ：ウィジェットで押した記録（いつもの・0円でした）は端末の「順番待ち」に入る。
      アプリを開いたときに保存し、保存できたものだけ順番待ちから消す。各記録はウィジェットで決めたIDで保存するので、二重にならない。
    ネイティブ側：Android は MoneeWidgetPlugin.java、iPhone は MoneeWidgetPlugin.swift（どちらも名前は "MoneeWidget"）。 */
@@ -10,11 +10,11 @@
   const short=s=>{s=String(s||'');return s.length>7?s.slice(0,6)+'…':s};
   function summary(){
     const st=settings(),m=rangeOf('month'),{exp}=totals(m.from,m.to),b=toInt(st.budget),t0=today();
-    const td=S.txns.filter(t=>t.date===t0&&netExpense(t));const d=dotLines()[0];
+    const td=S.txns.filter(t=>t.date===t0&&netExpense(t));const n=homeNotes()[0];
     return {v:1,at:new Date().toISOString(),date:t0,
       budget:b||0,spent:exp,left:b?b-exp:null,
       today:{spent:td.reduce((a,t)=>a+netExpense(t),0),count:td.length,state:dayState(t0)},
-      dot:{mood:d.mood,text:d.text},
+      note:n?{tone:n.tone,text:n.text}:{tone:'info',text:'いつものをタップすると、今日の記録に入ります。'},
       favs:favorites().slice(0,3).map(t=>({merchant:t.merchant,label:short(t.merchant),amount:toInt(t.amount),category:t.category,method:t.method||''}))};
   }
   function update(){

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- ドット（happy）。アプリの dotSVG と同じ形 -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="48dp" android:height="48dp" android:viewportWidth="100" android:viewportHeight="100">
-    <path android:fillColor="@color/w_dot" android:pathData="M50,12a40,40 0,1 1,-0.01 0z"/>
-    <path android:fillColor="#33FFFFFF" android:pathData="M24,33a10,6 -28,1 1,18 -8a10,6 -28,1 1,-18 8z"/>
-    <path android:fillColor="#99E8A99A" android:pathData="M21.5,58a5.5,3.2 0,1 1,11 0a5.5,3.2 0,1 1,-11 0z M67.5,58a5.5,3.2 0,1 1,11 0a5.5,3.2 0,1 1,-11 0z"/>
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M33,47 Q38,40.5 43,47 M57,47 Q62,40.5 67,47 M39,59 Q50,70 61,59"/>
-    
-</vector>

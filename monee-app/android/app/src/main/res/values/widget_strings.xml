@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="w_budget_name">monee. 残り予算</string>
-    <string name="w_budget_desc">今月の残り予算とドット</string>
+    <string name="w_budget_desc">今月の残り予算</string>
     <string name="w_quick_name">monee. すばやく記録</string>
     <string name="w_quick_desc">いつもの・0円でしたをワンタップで</string>
 </resources>

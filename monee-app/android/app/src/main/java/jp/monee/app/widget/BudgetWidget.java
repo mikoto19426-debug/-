@@ -11,7 +11,7 @@ import jp.monee.app.MainActivity;
 import jp.monee.app.R;
 import org.json.JSONObject;
 
-/** ウィジェット①：今月の残り予算とドット。押すとアプリが開く。 */
+/** ウィジェット①：今月の残り予算。押すとアプリが開く。 */
 public class BudgetWidget extends AppWidgetProvider {
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
@@ -21,8 +21,6 @@ public class BudgetWidget extends AppWidgetProvider {
 
     static RemoteViews build(Context c, JSONObject s) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_budget);
-        JSONObject dot = s.optJSONObject("dot");
-        v.setImageViewResource(R.id.w_dot, WidgetStore.dotDrawable(dot == null ? "calm" : dot.optString("mood")));
         JSONObject t = s.optJSONObject("today");
         String todayLine = t == null ? "" : "今日 " + WidgetStore.yen(t.optLong("spent")) + "・" + t.optInt("count") + "件" + ("zero".equals(t.optString("state")) ? "（0円の日）" : "");
         v.setTextViewText(R.id.w_today, todayLine);

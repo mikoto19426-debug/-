@@ -55,13 +55,13 @@ const FAKE = `(() => {
     await pg.evaluate(() => MONEE_WIDGET.drain()); await sleep(500);
     expect(await pg.evaluate(() => S.txns.filter((t) => t.merchant === 'スターバックス').length) === 1, '二重に保存された');
   });
-  await step('要約に残り予算・今日の数字・ドット・いつものが入る', async () => {
+  await step('要約に残り予算・今日の数字・お知らせ・いつものが入る', async () => {
     await pg.evaluate(async () => { await saveSettings({ budget: 30000 }); await saveTxn('x2', buildTxn({ type: 'expense', amount: 680, date: ymd(new Date(Date.now() - 864e5)), merchant: 'スターバックス', category: 'cafe', method: 'QR決済' }, 'quick')); });
     expect(await until(() => pg.evaluate(() => window.__w.summary && window.__w.summary.budget === 30000 && window.__w.summary.favs.length > 0)), '要約が届かない');
     const s = await pg.evaluate(() => window.__w.summary);
     expect(s.left === 30000 - 1360, `残り予算が違う（${s.left}）`);
     expect(s.today.spent === 680 && s.today.count === 1 && s.today.state === 'spent', '今日の数字が違う');
-    expect(['happy', 'calm', 'worried'].includes(s.dot.mood) && s.dot.text, 'ドットがない');
+    expect(['todo', 'warn', 'info'].includes(s.note.tone) && s.note.text, 'お知らせがない');
     expect(s.favs[0].merchant === 'スターバックス' && s.favs[0].amount === 680, 'いつものが違う');
   });
   await step('保存できなかった記録は順番待ちに残る', async () => {

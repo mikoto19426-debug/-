@@ -85,12 +85,12 @@ const DEFAULTS={
 };
 const TYPE_L={expense:'支出',income:'収入',transfer:'振替',refund:'返金'};
 const STATUS_L={draft:'下書き',cancelled:'取消',refunded:'返金済み',partial:'一部返金'};
-const SRC_L={manual:'手入力',chat:'ドットと話す',receipt:'レシート',claude:'Claude',gmail:'メール',recurring:'定期',quick:'クイック記録',widget:'ウィジェット'};
+const SRC_L={manual:'手入力',chat:'話して記録',receipt:'レシート',claude:'Claude',gmail:'メール',recurring:'定期',quick:'クイック記録',widget:'ウィジェット'};
 
 /* ================= State ================= */
 const S={
   db:null,user:null,sample:null,assets:null,downloads:null,canWrite:null,
-  txns:[],settingsDoc:null,inbox:[],skips:[],days:{},dotI:0,dotHopAt:0,
+  txns:[],settingsDoc:null,inbox:[],skips:[],days:{},
   ready:{txns:false,settings:false,inbox:false},slow:false,fatal:null,
   route:'home',
   hist:{q:'',period:'month',type:'all',cat:'',method:'',from:'',to:'',limit:120},

@@ -2,13 +2,13 @@
 /* ---------- AI Chat ---------- */
 function chatView(){
   const c=S.chat;
-  const head=`<div class="topbar"><a class="iconbtn" href="#add" aria-label="戻る">${ic('left')}</a><span class="logo">monee.</span><span style="width:44px"></span></div><h1 class="h" style="margin-bottom:4px">ドットと話す</h1><p class="sub" style="margin:0 0 16px">「ランチ900円」「今日は0円だった」「スタバがまんした」のように送ると、記録の案を出します。保存はあなたが確認してからです。</p>`;
-  if(!S.sample)return head+`<div class="card">${emptyState('chat','この表示ではドットと話せません','手入力やレシートの読み取りで記録できます。Claudeアプリのチャットで頼むこともできます。',`<button class="btn primary" data-act="newform">手入力する</button>`)}</div>`;
+  const head=`<div class="topbar"><a class="iconbtn" href="#add" aria-label="戻る">${ic('left')}</a><span class="logo">monee.</span><span style="width:44px"></span></div><h1 class="h" style="margin-bottom:4px">話して記録</h1><p class="sub" style="margin:0 0 16px">「ランチ900円」「今日は0円だった」「スタバがまんした」のように送ると、記録の案を出します。保存はあなたが確認してからです。</p>`;
+  if(!S.sample)return head+`<div class="card">${emptyState('chat','この表示では使えません','手入力やレシートの読み取りで記録できます。Claudeアプリのチャットで頼むこともできます。',`<button class="btn primary" data-act="newform">手入力する</button>`)}</div>`;
   const msgs=c.msgs.map(m=>{
     if(m.role==='user')return `<div class="bub u">${esc(m.text)}</div>`;
     if(m.role==='action')return actionCard(m.pid);
     if(m.role==='error')return `<div class="notice danger" style="align-self:flex-start">${ic('alert','sm')}<div>${esc(m.text)}</div></div>`;
-    return `<div class="bub a"><div class="who">${ic('sparkles','sm')}ドット</div>${esc(m.text)||`<span class="row" style="gap:6px">${ic('loader','sm spin')}考えています…</span>`}</div>`;
+    return `<div class="bub a"><div class="who">monee.</div>${esc(m.text)||`<span class="row" style="gap:6px">${ic('loader','sm spin')}考えています…</span>`}</div>`;
   }).join('');
   const sugg=['今日カフェで680円使った','今日は何も買わなかった','スタバをがまんした','今月の食費はいくら？','先月と比べて使いすぎてる？'];
   return head+`<div class="chat" aria-live="polite">${msgs||`<div class="card sm">${emptyState('sparkles','何でも話しかけてください','「ランチ900円」のような記録や、「今月いくら使った？」といった質問ができます。集計はアプリ内の実際の記録から計算します。')}</div>`}</div>
@@ -48,7 +48,7 @@ async function sendChat(text){
   text=String(text||'').trim();if(!text||S.chat.busy)return;
   const c=S.chat;c.msgs.push({role:'user',text});const ans={role:'assistant',text:''};c.busy=true;render();
   const st=settings();
-  const sys=`あなたは家計簿アプリ「monee.」の相棒キャラ「ドット」です（ロゴのピリオドが由来）。日本語で、友だちのように短くやさしく、前向きに答えてください。説教はしないこと。今日は${today()}（${WD[new Date().getDay()]}）。
+  const sys=`あなたは家計簿アプリ「monee.」のアシスタントです。日本語で、短く、落ち着いた丁寧な口調で答えてください。説教はしないこと。キャラクターは演じないこと。今日は${today()}（${WD[new Date().getDay()]}）。
 ルール：
 - 使わなかった日の話なら propose_no_spend_day、買うのをやめた話なら propose_gaman で確認カードを出す。
 - 記録を頼まれたら propose_transaction で確認カードを出す。あなたは保存できない。「保存しました」と言わず「内容を確認して保存を押してください」と伝える。
@@ -61,7 +61,7 @@ async function sendChat(text){
   if(hist[0])hist[0]={role:'user',content:sys+'\n\n---\n'+hist[0].content};
   c.msgs.push(ans);render();
   try{
-    const r=await S.sample(hist,{tools:chatTools(),cache:false,modelTier:'default',onText:({text})=>{ans.text=text;const els=document.querySelectorAll('.bub.a');const el=els[els.length-1];if(el&&S.route==='add-chat'){el.innerHTML=`<div class="who">${ic('sparkles','sm')}ドット</div>${esc(text)}`}}});
+    const r=await S.sample(hist,{tools:chatTools(),cache:false,modelTier:'default',onText:({text})=>{ans.text=text;const els=document.querySelectorAll('.bub.a');const el=els[els.length-1];if(el&&S.route==='add-chat'){el.innerHTML=`<div class="who">monee.</div>${esc(text)}`}}});
     ans.text=r?.text||ans.text||'（回答がありませんでした）';
   }catch(e){c.msgs=c.msgs.filter(m=>m!==ans);c.msgs.push({role:'error',text:e?.code==='rate_limited'?'混み合っています。少し待ってからもう一度送ってください。':e?.code==='not_granted'?'AIの利用が許可されていません。':'送信できませんでした。もう一度お試しください。'})}
   c.busy=false;render();requestAnimationFrame(()=>window.scrollTo(0,document.body.scrollHeight));

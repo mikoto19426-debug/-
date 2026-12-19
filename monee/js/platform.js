@@ -57,7 +57,7 @@ function confirmDialog({title,body,ok='OK',danger=false,typeWord=null}){
   });
 }
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.disabled=true;btn.innerHTML=`${ic('loader','sm spin')}${label||'保存中…'}`}else{btn.disabled=false;if(btn.dataset.l)btn.innerHTML=btn.dataset.l}}
-const emptyState=(icon,t,d,action='')=>`<div class="empty"><div class="edot">${dotSVG('calm',56,0)}</div><div class="t">${t}</div><div class="d">${d}</div>${action?`<div style="margin-top:14px">${action}</div>`:''}</div>`;
+const emptyState=(icon,t,d,action='')=>`<div class="empty"><div class="eic">${ic(icon,'lg')}</div><div class="t">${t}</div><div class="d">${d}</div>${action?`<div style="margin-top:14px">${action}</div>`:''}</div>`;
 const catIcon=c=>`<span class="cat-ic" style="background:${esc(c.color)}" aria-hidden="true">${esc((c.name||'?').slice(0,1))}</span>`;
 
 /* ================= Nav ================= */
@@ -65,7 +65,7 @@ const NAV=[['home','ホーム','home'],['history','履歴','receipt'],['add','�
 function navHTML(){
   const top=S.route.split('-')[0];
   $('#bnav').innerHTML=NAV.map(([r,l,i])=>r==='add'?`<a href="#add" class="add" ${top==='add'?'aria-current="page"':''} aria-label="追加"><span class="fab">${ic('plus')}</span><span>${l}</span></a>`:`<a href="#${r}" ${top===r?'aria-current="page"':''}>${ic(i)}<span>${l}</span></a>`).join('');
-  $('#sidebar').innerHTML=`<div class="logo">monee.</div><div class="tagline">Your money bestie.<br>A period on mindless spending.</div>`+NAV.filter(n=>n[0]!=='add').map(([r,l,i])=>`<a href="#${r}" ${top===r?'aria-current="page"':''}>${ic(i)}<span>${l}</span></a>`).join('')+`<a href="#add" class="addbtn" ${top==='add'?'aria-current="page"':''}>${ic('plus')}<span>記録する</span></a><div class="foot">データはこのページ専用の保存先にあり、共有しない限りあなたとClaudeだけが読めます。</div>`;
+  $('#sidebar').innerHTML=`<div class="logo">monee.</div><div class="tagline">お金の記録と、ふりかえり。</div>`+NAV.filter(n=>n[0]!=='add').map(([r,l,i])=>`<a href="#${r}" ${top===r?'aria-current="page"':''}>${ic(i)}<span>${l}</span></a>`).join('')+`<a href="#add" class="addbtn" ${top==='add'?'aria-current="page"':''}>${ic('plus')}<span>記録する</span></a><div class="foot">データはこのページ専用の保存先にあり、共有しない限りあなたとClaudeだけが読めます。</div>`;
 }
 
 /* ================= Render ================= */

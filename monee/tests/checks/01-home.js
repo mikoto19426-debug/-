@@ -1,20 +1,20 @@
-// 段階1：ホームは3つまで。お知らせはドットが行動つきで伝える。
+// ホーム：今月の状況・記録する・今日の問いかけだけ。お知らせは必要なときだけ1行。キャラクターは出さない。
 module.exports = ({ check, open, go, sleep, count, expect }) => {
-  check('ホームの中身は3つまで（ドット＋予算／記録する／今日の問いかけ）', async (b) => {
+  check('ホームは決まった板だけ（残り予算・今日・連続・記録する・問いかけ）', async (b) => {
     const pg = await open(b);
-    const n = await pg.$$eval('#view .homegrid section', (els) => els.length);
-    expect(n <= 3, `ホームに${n}個の区画がある`);
-    expect(await pg.$('#view .dothero'), 'ドットがいない');
-    for (const gone of ['がまん貯金', '最近の記録', '今月の内訳', 'お知らせ']) {
-      expect(!(await pg.textContent('#view')).includes(gone), `ホームに「${gone}」が残っている`);
-    }
+    const kinds = await pg.$$eval('#view .bento > *', (els) => els.map((e) => [...e.classList].find((c) => c.startsWith('t-'))));
+    const allowed = ['t-balance', 't-today', 't-streak', 't-record', 't-ask'];
+    expect(kinds.every((k) => allowed.includes(k)), `決まっていない板がある：${kinds.join(',')}`);
+    expect(kinds.length <= 5, `板が${kinds.length}枚ある`);
+    const txt = await pg.textContent('#view');
+    for (const gone of ['ドット', 'がまん貯金', '最近の記録', '今月の内訳']) expect(!txt.includes(gone), `ホームに「${gone}」が残っている`);
     return pg;
   });
-  check('ドットの行動ボタン：定期の支払いを記録できる', async (b) => {
+  check('お知らせの1行：定期の支払いを記録できる', async (b) => {
     const pg = await open(b);
     await pg.evaluate(() => saveSettings({ recurring: [{ id: 'r1', name: 'スマホ代', amount: 2980, day: 1, category: 'phone', method: '' }] }));
     await sleep(150);
-    await pg.click('#view .bubble [data-act="recur"]'); await sleep(150);
+    await pg.click('#view .note-strip [data-act="recur"]'); await sleep(150);
     expect(await pg.evaluate(() => location.hash) === '#add-manual', '記録画面に移らない');
     expect(await pg.inputValue('#f-amount') === '2980', '金額が入っていない');
     return pg;

@@ -4,10 +4,10 @@ module.exports = ({ check, open, go, sleep, count, expect }) => {
     const pg = await open(b);
     await pg.evaluate(() => { const y = ymd(new Date(Date.now() - 864e5)); for (const [k, v] of Object.entries(__store.txns)) if (v.date === y) delete __store.txns[k]; S.db.collection('txns').doc('x').delete(); });
     await sleep(150);
-    expect((await pg.textContent('#view')).includes('昨日は何か買った？'), '昨日の問いかけが出ない');
+    expect((await pg.textContent('#view')).includes('昨日は、何か買いましたか？'), '昨日の問いかけが出ない');
     await pg.click('#view [data-act="zeroday"]'); await sleep(150);
     expect(await pg.evaluate(() => dayState(ymd(new Date(Date.now() - 864e5)))) === 'zero', '0円の日にならない');
-    expect(!(await pg.textContent('#view')).includes('昨日は何か買った？'), '答えたのに問いかけが残る');
+    expect(!(await pg.textContent('#view')).includes('昨日は、何か買いましたか？'), '答えたのに問いかけが残る');
     return pg;
   });
   check('記録のない日は0円の日に数えない', async (b) => {

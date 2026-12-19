@@ -1,12 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ウィジェット②：ドットのひとこと＋いつもの＋0円でした -->
+<!-- ウィジェット②：お知らせ＋いつもの＋0円でした -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical"
     android:background="@drawable/widget_bg" android:padding="12dp">
     <LinearLayout android:id="@+id/w_head" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-        <ImageView android:id="@+id/w_dot" android:layout_width="36dp" android:layout_height="36dp" android:src="@drawable/dot_calm" android:contentDescription="ドット"/>
-        <TextView android:id="@+id/w_text" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp"
-            android:textColor="@color/w_text" android:textSize="13sp" android:maxLines="2" android:ellipsize="end"/>
+        <TextView android:id="@+id/w_text" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="@color/w_text" android:textSize="13sp" android:maxLines="2" android:ellipsize="end"/>
     </LinearLayout>
     <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="10dp" android:orientation="horizontal">
         <TextView android:id="@+id/w_fav0" style="@style/MoneeWidgetButton" android:visibility="gone"/>

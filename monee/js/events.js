@@ -8,20 +8,19 @@ document.addEventListener('click',async e=>{
   if(a==='close'){closeSheet();return}
   if(a==='detail'){detailSheet(id);return}
   if(a==='quick'){quickSheet({});return}
-  if(a==='dot'){S.dotI++;S.dotHopAt=Date.now();render();return}
-  if(a==='dotinfo'){dotInfoSheet();return}
+  if(a==='footprint'){footprintSheet();return}
   if(a==='copyremind'){try{await navigator.clipboard.writeText(el.dataset.v);toast('コピーしました')}catch(err){toast('コピーできませんでした。文を長押ししてコピーしてください',{err:true})}return}
   if(a==='gaman'){gamanSheet();return}
   if(a==='gmove'){gamanMoveSheet();return}
   if(a==='gmoveok'){confirmMove(el);return}
-  if(a==='zeroday'||a==='unzeroday'){const d=el.dataset.d,on=a==='zeroday';try{await setZeroDay(d,on);if(on){S.dotHopAt=Date.now();toast('ドット：0円の日、ちゃんと記録できたね',{undo:()=>setZeroDay(d,false)})}else toast('取り消しました')}catch(err){toast(writeErr(err),{err:true})}return}
+  if(a==='zeroday'||a==='unzeroday'){const d=el.dataset.d,on=a==='zeroday';try{await setZeroDay(d,on);if(on){toast('0円の日を記録しました',{undo:()=>setZeroDay(d,false)})}else toast('取り消しました')}catch(err){toast(writeErr(err),{err:true})}return}
   if(a==='gamanlist'){gamanList();return}
   if(a==='gpick'){$('#g-name').value=el.dataset.n;$('#g-amt').value=el.dataset.a;$('#g-err').textContent='';return}
   if(a==='gsave'){saveGaman(el);return}
   if(a==='gdel'){const x=S.skips.find(i=>i.id===id);if(!x)return;const prev={...x};delete prev.id;try{await S.db.collection('skips').doc(x.id).delete();el.closest('.between')?.remove();toast('削除しました',{undo:()=>S.db.collection('skips').doc(x.id).set(prev)})}catch(err){toast(writeErr(err),{err:true})}return}
   if(a==='feel'){const t=S.txns.find(x=>x.id===id);if(!t)return;const v=t.feel===el.dataset.v?null:el.dataset.v;const next={...t,feel:v,updatedAt:new Date().toISOString()};delete next.id;
     document.querySelectorAll(`[data-act="feel"][data-id="${CSS.escape(id)}"]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
-    try{await saveTxn(t.id,next);if(v){S.dotHopAt=Date.now();toast(v==='good'?'ドット：いい買い物だったね':v==='bad'?'ドット：気づけたのがえらい。次はひと呼吸だね':'ドット：記録したよ')}}catch(err){toast(writeErr(err),{err:true})}return}
+    try{await saveTxn(t.id,next);if(v)toast(`「${FEEL[v].l}」を記録しました`)}catch(err){toast(writeErr(err),{err:true})}return}
   if(a==='quickday'){quickSheet({date:el.dataset.d});return}
   if(a==='qtype'&&S.q){S.q.type=el.dataset.v;S.q.category=S.q.merchant?guessCat(S.q.merchant,S.q.type):'';S.q.catAuto=!!S.q.category;document.querySelectorAll('[data-act="qtype"]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.q.type));drawQuick();return}
   if(a==='qcat'&&S.q){S.q.category=el.dataset.v;S.q.catAuto=false;$('#q-err').textContent='';if(S.q.type==='expense'&&!$('#q-method').value){const m=lastMethod(S.q.category);if(m){S.q.method=m;$('#q-method').value=m}}drawQuick();return}
@@ -65,7 +64,7 @@ document.addEventListener('click',async e=>{
     if(p.kind==='zero'||p.kind==='gaman'){busy(el,true);try{
       if(p.kind==='zero')await setZeroDay(p.data.date,true);
       else{const now=new Date().toISOString();await S.db.collection('skips').doc(uid()).set({name:p.data.name,amount:p.data.amount,date:today(),status:'pending',movedAt:null,goalId:null,createdAt:now})}
-      p.state='saved';S.dotHopAt=Date.now();render();toast(p.kind==='zero'?'0円の日を記録しました':'がまんを記録しました')}catch(err){busy(el,false);toast(writeErr(err),{err:true})}return}
+      p.state='saved';render();toast(p.kind==='zero'?'0円の日を記録しました':'がまんを記録しました')}catch(err){busy(el,false);toast(writeErr(err),{err:true})}return}
     if(a==='pedit'){S.form=blankForm({...p.data,amount:String(p.data.amount),source:'chat',chatProposal:el.dataset.pid});location.hash='#add-manual';return}
     busy(el,true);const now=new Date().toISOString();const d=p.data;const obj={...d,status:'confirmed',source:'chat',discount:0,tax:0,taxIncluded:true,receiptAssetId:null,refunded:0,refunds:[],createdAt:now,updatedAt:now};const nid=uid();
     try{await saveTxn(nid,obj);p.state='saved';render();toast('保存しました',{undo:async()=>{await S.db.collection('txns').doc(nid).delete();p.state='open';render()}})}catch(err){busy(el,false);toast(writeErr(err),{err:true})}return}

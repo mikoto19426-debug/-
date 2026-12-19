@@ -27,7 +27,7 @@ OPTIONS.push({
      ${ks.map(k=>`<div class="between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span>${esc(k)}</span><span class="num" style="${b[k]<0?'color:var(--danger);font-weight:600':''}">${b[k]<0?'−':''}${yen(b[k])}</span></div>`).join('')}
      <p class="sub" style="margin:8px 0 0">${fmtDay(settings().accountsAsOf||today())}の残高から計算。ずれてきたら設定で入れ直してください。</p></div>`;
   },
-  dotLines(){const b=accountBalances();const neg=Object.entries(b).find(([,v])=>v<0);return neg?[{mood:'worried',text:`${neg[0]}の残高がマイナスになってるよ。記録もれか、入れた残高を確かめてみて。`}]:[]},
+  notes(){const b=accountBalances();const neg=Object.entries(b).find(([,v])=>v<0);return neg?[{tone:'warn',text:`${neg[0]}の残高がマイナスです。記録もれか、入れた残高を確かめてください。`}]:[]},
   sheet(){
     const st=settings();const cfg=st.accounts||{};const cards=new Set(cardList().map(c=>c.method));
     optSheet(this,`<label class="field"><span>この日の終わりの残高</span><input id="ac-asof" class="input" type="date" value="${esc(st.accountsAsOf||today())}"></label>

@@ -66,9 +66,4 @@ public final class WidgetStore {
 
     public static String yen(long v) { return (v < 0 ? "−" : "") + "¥" + String.format(Locale.JAPAN, "%,d", Math.abs(v)); }
 
-    public static int dotDrawable(String mood) {
-        if ("happy".equals(mood)) return jp.monee.app.R.drawable.dot_happy;
-        if ("worried".equals(mood)) return jp.monee.app.R.drawable.dot_worried;
-        return jp.monee.app.R.drawable.dot_calm;
-    }
 }

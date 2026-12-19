@@ -25,10 +25,10 @@ OPTIONS.push({
      <div class="sub">${fmtShort(n.next.from)}〜${fmtShort(n.next.to)}に使った分${c.from?`・${esc(c.from)}から`:''}</div>
      <div class="between" style="margin-top:8px"><span class="sub">締め前（${fmtShort(n.openFrom)}〜今日）</span><span class="num sub">${yen(n.open)}</span></div></div>`}).join('');
   },
-  dotLines(){
+  notes(){
     const out=[];for(const c of cardList()){const n=cardNow(c);const dl=daysUntil(n.next.pay);
-      if(n.next.amt&&dl>=0&&dl<=5){let warn='';if(optOn('accounts')&&c.from){const b=accountBalances()[c.from];if(b!=null&&b<n.next.amt)warn=`${c.from}の残高が${yen(n.next.amt-b)}足りないかも。`}
-        out.push({mood:warn?'worried':'calm',text:`${dl===0?'今日':`${dl}日後`}に${c.method}の引き落とし${yen(n.next.amt)}があるよ。${warn}`})}}
+      if(n.next.amt&&dl>=0&&dl<=5){let warn='';if(optOn('accounts')&&c.from){const b=accountBalances()[c.from];if(b!=null&&b<n.next.amt)warn=`${c.from}の残高が${yen(n.next.amt-b)}足りないかもしれません。`}
+        out.push({tone:warn?'warn':'todo',text:`${dl===0?'今日':`${dl}日後`}に${c.method}の引き落とし${yen(n.next.amt)}があります。${warn}`})}}
     return out;
   },
   sheet(){

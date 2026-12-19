@@ -10,9 +10,9 @@ OPTIONS.push({
     return `<div class="card sm"><div class="between"><b>立て替え中</b><span class="num" style="font-weight:600">${yen(sum)}</span></div>
      ${l.length?l.map(t=>`<div class="between" style="padding:10px 0;border-bottom:1px solid var(--border)"><div style="min-width:0"><div class="ell">${esc(t.lend.who||'だれか')}さん　<span class="sub">${esc(t.merchant||'')}・${fmtShort(t.date)}</span></div></div><div class="row" style="gap:8px;flex:none"><b class="num">${yen(t.lend.amount)}</b><button class="btn soft sm" data-opt="split" data-oact="settle" data-id="${esc(t.id)}">返してもらった</button></div></div>`).join(''):'<p class="sub" style="margin:6px 0 0">返してもらう予定のお金はありません。記録の詳細から「立て替え・割り勘にする」を選べます。</p>'}</div>`;
   },
-  dotLines(){
+  notes(){
     const old=lendOpen().filter(t=>daysUntil(t.date)<=-7)[0];
-    return old?[{mood:'calm',text:`${old.lend.who||'だれか'}さんに立て替えた${yen(old.lend.amount)}、まだ返してもらってないよ。言いにくかったら、軽く聞いてみよう。`}]:[];
+    return old?[{tone:'todo',text:`${old.lend.who||'だれか'}さんに立て替えた${yen(old.lend.amount)}を、まだ返してもらっていません。`}]:[];
   },
   detailExtra(t){
     if(t.type!=='expense'||!live(t))return '';

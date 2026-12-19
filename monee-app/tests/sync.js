@@ -32,7 +32,7 @@ function expect(c, m) { if (!c) throw new Error(m); }
     await pg.waitForSelector('#loginform');
     if (register) { await pg.click('#lg-switch'); await sleep(100); }
     await pg.fill('#lg-email', email); await pg.fill('#lg-pass', pass); await pg.click('#loginform button[type=submit]');
-    expect(await until(() => pg.$('.homegrid, .dothero .bubble').then(Boolean).then(async (x) => x && !(await pg.$('#loginform')))), 'ログイン後にホームが出ない');
+    expect(await until(() => pg.$('.bento').then(Boolean).then(async (x) => x && !(await pg.$('#loginform')))), 'ログイン後にホームが出ない');
   };
   const quickSave = async (pg, amount, merchant) => {
     await pg.click('#view [data-act="quick"]'); await sleep(150);

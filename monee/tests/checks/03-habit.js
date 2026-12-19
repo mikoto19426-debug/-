@@ -1,21 +1,21 @@
-// 段階3：続く仕組み（ドットの記憶・成長、ドットに話して記録）
+// 続く仕組み（連続記録・記録の足あと、話して記録）
 module.exports = ({ check, open, go, sleep, count, expect }) => {
-  check('ドットの成長と連続記録の数え方', async (b) => {
+  check('連続記録の数え方と「記録の足あと」', async (b) => {
     const pg = await open(b);
-    const st = await pg.evaluate(() => dotStats());
+    const st = await pg.evaluate(() => recordStats());
     expect(st.streak >= 4, `連続記録が少なすぎる（${st.streak}）`); // 今日〜5日前まで記録あり（モック）
-    expect(st.stage === 1, `記録${st.n}日なのに成長段階が${st.stage}`);
-    await pg.click('[data-act="dotinfo"]'); await sleep(100);
+    expect((await pg.textContent('#view .t-streak')).includes(String(st.streak)), 'ホームの「連続」に日数が出ない');
+    await pg.click('#view .t-streak'); await sleep(100);
     const txt = await pg.textContent('#layer');
-    expect(txt.includes('芽が出た') && txt.includes('覚えていること'), 'ドットのことシートの中身');
+    expect(txt.includes('記録の足あと') && txt.includes('はじめての記録'), '足あとシートの中身');
     return pg;
   });
-  check('ドットの記憶は実際の記録だけから作る', async (b) => {
+  check('足あとは実際の記録だけから作る', async (b) => {
     const pg = await open(b, { empty: true });
-    expect((await pg.evaluate(() => dotMemories())).length === 0, '記録がないのに思い出がある');
+    expect((await pg.evaluate(() => recordMemories())).length === 0, '記録がないのに足あとがある');
     return pg;
   });
-  check('ドットに話して：0円の日とがまんを確認カードから記録', async (b) => {
+  check('話して記録：0円の日とがまんを確認カードから記録', async (b) => {
     const pg = await open(b);
     await pg.evaluate(() => { S.sample = async () => ({ text: '' }); });
     await go(pg, '#add-chat');

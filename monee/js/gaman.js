@@ -8,17 +8,13 @@ function skipTotals(from,to){
   return o;
 }
 const pendingSkips=()=>S.skips.filter(x=>gState(x)==='pending');
-function jarSVG(list){ // 移した分は塗りつぶしの玉、まだの分は輪郭だけの玉
-  const sorted=[...list].sort((a,b)=>(gState(a)==='moved'?0:1)-(gState(b)==='moved'?0:1));
-  const k=Math.min(sorted.length,15);const pos=[];for(let r=0;r<3;r++)for(let c=0;c<5;c++)pos.push([24+c*13,82-r*13]);
-  const coin=(x,[cx,cy],i)=>gState(x)==='moved'?`<circle class="coin" cx="${cx}" cy="${cy}" r="5.6" fill="var(--primary)" style="animation-delay:${i*40}ms"/>`:`<circle class="coin" cx="${cx}" cy="${cy}" r="4.8" fill="none" stroke="var(--primary)" stroke-width="1.8" style="animation-delay:${i*40}ms"/>`;
-  return `<svg class="jar" viewBox="0 0 100 100" width="76" height="76" aria-hidden="true"><rect x="28" y="6" width="44" height="10" rx="4" fill="var(--sage)"/><path d="M22 18h56a6 6 0 0 1 6 6v62a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8V24a6 6 0 0 1 6-6z" fill="var(--surface)" stroke="var(--sage)" stroke-width="2.5"/>${sorted.slice(0,k).map((x,i)=>coin(x,pos[i],i)).join('')}${sorted.length>15?`<text x="50" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="var(--primary)">+${sorted.length-15}</text>`:''}</svg>`;
-}
+function jarSVG(){return ''} // 絵はやめた（金額と細いバーで見せる）
+const gamanBar=s=>s.amt?`<div class="gbar" role="img" aria-label="貯金に移した ${yen(s.moved)}、まだ ${yen(s.pending)}"><i style="width:${s.moved/s.amt*100}%"></i></div>`:'';
 function gamanCard(){
   const m=rangeOf('month');const s=skipTotals(m.from,m.to),all=skipTotals('','');
   const list=S.skips.filter(x=>inRange(x,m.from,m.to));
   return `<div class="card sm gaman enter"><div class="row" style="gap:16px">${jarSVG(list)}<div style="flex:1;min-width:0"><div class="label">今月、がまんした金額</div><div class="num" style="font-size:28px;font-weight:600;line-height:1.25">${yen(s.amt)}</div>
-   <div class="sub num">${all.n?`貯金に移した ${yen(s.moved)}　まだ ${yen(s.pending)}`:'買うのをやめたら「がまんした」。本当に貯金へ移したら「移した」で確定します。'}</div></div></div>
+   ${gamanBar(s)}<div class="sub num">${all.n?`貯金に移した ${yen(s.moved)}　まだ ${yen(s.pending)}`:'買うのをやめたら「がまんした」。本当に貯金へ移したら「移した」で確定します。'}</div></div></div>
    <div class="grid2" style="margin-top:12px"><button class="btn primary sm" data-act="gaman">${ic('piggy','sm')}がまんした</button>${all.nPending?`<button class="btn ghost sm" data-act="gmove">移した（<span class="num">${yen(all.pending)}</span>）</button>`:`<button class="btn ghost sm" data-act="gamanlist" ${all.n?'':'disabled'}>記録を見る</button>`}</div>
    ${all.nPending&&all.n?`<button class="link" data-act="gamanlist" style="margin-top:4px">記録を見る${ic('right','sm')}</button>`:''}</div>`;
 }
@@ -42,8 +38,8 @@ async function saveGaman(btn){
   const id=uid();const now=new Date().toISOString();busy(btn,true);
   try{
     await S.db.collection('skips').doc(id).set({name:n||'がまん',amount:a,date:today(),status:moved?'moved':'pending',movedAt:moved?now:null,goalId:null,createdAt:now});
-    closeSheet();S.dotI=0;S.dotHopAt=Date.now();render();
-    toast(moved?`ドット：${yen(a)} 貯金できたね！`:`ドット：${yen(a)} がまんできたね。移したら教えてね`,{undo:()=>S.db.collection('skips').doc(id).delete()});
+    closeSheet();render();
+    toast(moved?`${yen(a)} を貯金に移しました`:`${yen(a)} のがまんを記録しました`,{undo:()=>S.db.collection('skips').doc(id).delete()});
   }catch(e){busy(btn,false);toast(writeErr(e),{err:true})}
 }
 function gamanMoveSheet(){
@@ -59,8 +55,8 @@ async function confirmMove(btn){
   try{
     for(const [id,o] of before)await S.db.collection('skips').doc(id).set({...o,status:'moved',movedAt:now,goalId:gid||null});
     if(gid){const st=settings();prevGoals=st.goals;await saveSettings({goals:st.goals.map(g=>g.id===gid?{...g,saved:toInt(g.saved)+sum}:g)})}
-    closeSheet();S.dotHopAt=Date.now();
-    toast(`ドット：${yen(sum)} 貯金できたね！`,{undo:async()=>{for(const [id,o] of before)await S.db.collection('skips').doc(id).set(o);if(prevGoals)await saveSettings({goals:prevGoals})}});
+    closeSheet();
+    toast(`${yen(sum)} を貯金に移しました`,{undo:async()=>{for(const [id,o] of before)await S.db.collection('skips').doc(id).set(o);if(prevGoals)await saveSettings({goals:prevGoals})}});
   }catch(e){busy(btn,false);toast(writeErr(e),{err:true})}
 }
 function gamanList(){

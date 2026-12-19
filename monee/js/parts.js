@@ -12,7 +12,7 @@ function txRow(t){
   const shown=t.type==='expense'?toInt(t.amount)-toInt(t.refunded):toInt(t.amount);
   const n=(t.items||[]).length;
   const meta=[isT?`${esc(t.method||'')} → ${esc(t.toMethod||'')}`:esc(c.name),t.time?esc(t.time):'',!isT&&t.method?esc(t.method):'',n?`${n}点`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
-  const st=(STATUS_L[t.status]?`<span class="pill ${t.status==='draft'?'warn':'gray'}" style="padding:1px 7px">${STATUS_L[t.status]}</span>`:'')+(FEEL[t.feel]&&t.type==='expense'?faceSVG(t.feel,15):'');
+  const st=(STATUS_L[t.status]?`<span class="pill ${t.status==='draft'?'warn':'gray'}" style="padding:1px 7px">${STATUS_L[t.status]}</span>`:'')+(FEEL[t.feel]&&t.type==='expense'?faceSVG(t.feel):'');
   return `<button class="tx" data-act="detail" data-id="${esc(t.id)}">${isT?`<span class="cat-ic" style="background:#C3CFC8" aria-hidden="true">${ic('transfer','sm')}</span>`:catIcon(c)}<span class="mid"><span class="t1 ell" style="display:block">${esc(t.merchant||TYPE_L[t.type]||'記録')}</span><span class="t2">${meta}${st}</span></span><span class="amt num ${cls}">${syen(shown,t.status==='cancelled'?0:sign)}</span></button>`;
 }
 const favBtn=t=>{const c=catBy(t.category);return `<button class="fav" data-act="fav" data-id="${esc(t.id)}" aria-label="${esc(t.merchant)} ${yen(t.amount)}を今日の記録に追加">${catIcon(c)}<span style="min-width:0"><span class="fn ell" style="display:block">${esc(t.merchant)}</span><span class="fa num">${yen(t.amount)}</span></span></button>`};

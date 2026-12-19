@@ -2,11 +2,10 @@
 <!-- ウィジェットの色（monee. の色に合わせる）。ダークは values-night -->
 <resources>
     <color name="w_bg">#FFFFFF</color>
-    <color name="w_text">#263D35</color>
-    <color name="w_sub">#5A6D62</color>
-    <color name="w_primary">#426D59</color>
-    <color name="w_primary_light">#E5F0E8</color>
-    <color name="w_track">#E5F0E8</color>
+    <color name="w_text">#3B4341</color>
+    <color name="w_sub">#727C7A</color>
+    <color name="w_primary">#3B4341</color>
+    <color name="w_primary_light">#F1F3F2</color>
+    <color name="w_track">#E3EAE8</color>
     <color name="w_danger">#B35D58</color>
-    <color name="w_dot">#426D59</color>
 </resources>

@@ -4,7 +4,7 @@
    { id, name, desc, icon,
      section()      ふりかえりの「お金の流れ」に出す中身（HTML）
      heroLine()     ホームの予算カードに足す1行（HTML。なければ省略）
-     dotLines()     ドットのひとこと [{mood,text,btn?}]
+     notes()        ホームのお知らせ [{tone,text,btn?}]（tone：todo / warn / info）
      detailExtra(t) 記録の詳細シートに足す部分（HTML）
      sheet()        設定シート（オン・オフと細かい設定）
      act(name,el)   data-opt="id" data-oact="name" のボタンが押されたとき }

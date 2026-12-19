@@ -33,7 +33,7 @@
   function gateView(){
     const reg=G.mode==='register';
     return `<div class="topbar"><span class="logo">monee.</span></div>
-     <div class="dothero">${dotSVG('happy',68,0)}<div class="bubble"><div class="who">ドット</div><p>${reg?'はじめまして！メールアドレスとパスワードを決めてね。ほかの端末でも同じ記録が見られるよ。':'おかえり！ログインすると、記録がこの端末にも届くよ。'}</p></div></div>
+     <p class="sub" style="margin:0 0 16px">${reg?'メールアドレスとパスワードを決めると、ほかの端末でも同じ記録が見られます。':'ログインすると、記録がこの端末にも届きます。'}</p>
      <form id="loginform" class="card stack" novalidate>
       <h1 class="h" style="font-size:22px">${reg?'はじめて使う':'ログイン'}</h1>
       <label class="field"><span>メールアドレス</span><input id="lg-email" class="input" type="email" autocomplete="email" inputmode="email" value="${esc(G.email)}" required></label>

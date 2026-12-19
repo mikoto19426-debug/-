@@ -18,8 +18,8 @@ OPTIONS.push({
      ${ns.map(p=>`<div class="between" style="padding:8px 0;border-bottom:1px solid var(--border)"><span>${esc(p.name)}　<span class="sub">${fmtDay(p.date)}</span></span><span class="num">${p.amount?yen(p.amount):''}</span></div>`).join('')}
      ${optOn('accounts')&&Object.keys(b).length&&n.days>0?`<p style="margin:10px 0 0">${esc(n.name)}まで、残高から <b class="num">1日 ${yen(Math.max(0,Math.floor(cash/n.days)))}</b> 使えます。</p>`:''}</div>`;
   },
-  dotLines(){const n=nextPaydays().find(p=>p.days===0&&!receivedThisMonth(p));
-    return n?[{mood:'happy',text:`今日は${n.name}の日！入ったら記録しておこう。`,btn:['記録する',`data-opt="income" data-oact="record" data-id="${esc(n.id)}"`]}]:[]},
+  notes(){const n=nextPaydays().find(p=>p.days===0&&!receivedThisMonth(p));
+    return n?[{tone:'todo',text:`今日は${n.name}の日です。入ったら記録しておきましょう。`,btn:['記録する',`data-opt="income" data-oact="record" data-id="${esc(n.id)}"`]}]:[]},
   sheet(){
     const ps=(settings().paydays||[]).map(p=>({...p}));const ms=settings().methods;
     const row=(p,i)=>`<div class="card sm" style="margin-bottom:8px"><label class="field"><span>名前</span><input class="input" maxlength="20" data-pd="name" data-i="${i}" value="${esc(p.name||'')}" placeholder="例：バイト代"></label>

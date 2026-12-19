@@ -14,7 +14,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import java.util.UUID;
 
-/** ウィジェット②：ドットのひとこと＋いつもの（最大3つ）＋「0円でした」。
+/** ウィジェット②：お知らせ＋いつもの（最大3つ）＋「0円でした」。
  *  押した記録は順番待ちに入り、アプリを開いたときに保存される。ウィジェットの数字はその場で先に反映する。 */
 public class QuickWidget extends AppWidgetProvider {
     static final String ACT_FAV = "jp.monee.app.WIDGET_FAV", ACT_ZERO = "jp.monee.app.WIDGET_ZERO";
@@ -56,9 +56,9 @@ public class QuickWidget extends AppWidgetProvider {
                 t.put("state", "zero");
                 msg = "今日を「0円でした」にしました";
             }
-            JSONObject dot = new JSONObject();
-            dot.put("mood", "happy"); dot.put("text", "記録したよ！アプリを開くと同期するね。");
-            s.put("dot", dot);
+            JSONObject note = new JSONObject();
+            note.put("tone", "info"); note.put("text", "記録しました。アプリを開くと同期します。");
+            s.put("note", note);
             WidgetStore.enqueue(c, item);
             WidgetStore.saveSummary(c, s.toString());
             WidgetStore.refreshAll(c);
@@ -70,9 +70,8 @@ public class QuickWidget extends AppWidgetProvider {
 
     static RemoteViews build(Context c, JSONObject s) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_quick);
-        JSONObject dot = s.optJSONObject("dot");
-        v.setImageViewResource(R.id.w_dot, WidgetStore.dotDrawable(dot == null ? "calm" : dot.optString("mood")));
-        v.setTextViewText(R.id.w_text, dot == null ? "アプリを開くと、ここにいつもの記録が並ぶよ。" : dot.optString("text"));
+        JSONObject note = s.optJSONObject("note");
+        v.setTextViewText(R.id.w_text, note == null ? "アプリを開くと、ここにいつもの記録が並びます。" : note.optString("text"));
         JSONArray favs = s.optJSONArray("favs");
         for (int k = 0; k < FAV_IDS.length; k++) {
             JSONObject f = favs == null ? null : favs.optJSONObject(k);

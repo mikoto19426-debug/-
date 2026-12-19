@@ -3,7 +3,7 @@ import Foundation
 /// アプリとウィジェットで共有するデータ置き場（App Group の UserDefaults）。
 /// アプリのターゲットと、ウィジェット（MoneeWidgetExtension）の両方に入れる。
 /// Android の WidgetStore.java と同じ考え方：
-///   summary … アプリが書く要約（残り予算・ドット・いつもの・今日の状態）
+///   summary … アプリが書く要約（残り予算・お知らせ・いつもの・今日の状態）
 ///   queue   … ウィジェットで押した記録の順番待ち。アプリを開くと保存して消す。
 enum MoneeShared {
     /// Xcode の「Signing & Capabilities」→「App Groups」で、アプリとウィジェットの両方に同じ名前を付ける。
@@ -68,7 +68,7 @@ enum MoneeShared {
         s["today"] = t
         if s["left"] != nil && !(s["left"] is NSNull) { s["left"] = int(s["left"]) - amt }
         s["spent"] = int(s["spent"]) + amt
-        s["dot"] = ["mood": "happy", "text": "記録したよ！アプリを開くと同期するね。"]
+        s["note"] = ["tone": "info", "text": "記録しました。アプリを開くと同期します。"]
         saveSummary(s)
     }
 
@@ -81,7 +81,7 @@ enum MoneeShared {
         q.append(["id": newId(), "type": "zero", "date": today()])
         saveQueue(q)
         t["state"] = "zero"; s["today"] = t
-        s["dot"] = ["mood": "happy", "text": "0円の日、えらい！アプリを開くと同期するね。"]
+        s["note"] = ["tone": "info", "text": "0円の日にしました。アプリを開くと同期します。"]
         saveSummary(s)
     }
 
