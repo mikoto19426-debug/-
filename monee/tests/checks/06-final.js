@@ -13,4 +13,25 @@ module.exports = ({ check, open, go, sleep, expect }) => {
     expect(!small.length, '小さい：' + small.join('、'));
     return pg;
   });
+  // ランダム操作テスト（tests/fuzz.js）で見つかったバグ
+  check('金額の表示に「1,234」や文字が来ても NaN にならない', async (b) => {
+    const pg = await open(b);
+    const r = await pg.evaluate(() => [yen('1,234'), yen('１２００'), yen('abc'), yen(NaN), yen(undefined), yen(-500)]);
+    expect(JSON.stringify(r) === JSON.stringify(['¥1,234', '¥1,200', '¥0', '¥0', '¥0', '¥500']), '表示がおかしい：' + r.join(' '));
+    await go(pg, '#add-manual');
+    await pg.fill('#f-amount', '1,234'); await pg.click('[data-act="additem"]'); await pg.fill('#it-0-total', '1000'); await sleep(80);
+    expect(!(await pg.textContent('#view')).includes('NaN'), '手入力の照合に NaN');
+    return pg;
+  });
+  check('長い店名でも、PC幅のふりかえりが横にはみ出さない', async (b) => {
+    const pg = await open(b, { width: 1280 });
+    await pg.evaluate(() => saveTxn('long', { type: 'expense', status: 'confirmed', amount: 99999, date: today(), merchant: 'あ'.repeat(80), category: 'food', items: [], note: '' }));
+    await sleep(150);
+    for (const u of ['week', 'month', 'year']) {
+      await go(pg, '#insights'); await pg.click(`[data-act="iunit"][data-v="${u}"]`); await sleep(120);
+      const w = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(w <= 1, `${u}：${w}px はみ出している`);
+    }
+    return pg;
+  });
 };

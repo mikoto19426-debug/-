@@ -46,7 +46,8 @@ const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">$
 /* ================= Helpers ================= */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const yen=n=>'¥'+Math.round(Math.abs(n||0)).toLocaleString('ja-JP');
+// 文字（「1,234」「１２００」など）が来ても数字に直してから表示する。NaN は 0 として出す（画面に NaN を出さない）
+const yen=n=>{const v=typeof n==='number'?n:toInt(n);return '¥'+Math.round(Math.abs(Number.isFinite(v)?v:0)).toLocaleString('ja-JP')};
 const syen=(n,sign)=>(sign<0?'−':sign>0?'+':'')+yen(n);
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;

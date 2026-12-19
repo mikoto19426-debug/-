@@ -119,6 +119,7 @@ h2.s::after,h1.h::after{content:"";display:inline-block;width:.32em;height:.32em
 .between{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .enter{animation:enter .24s var(--ease) both}
 @keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cols>*{min-width:0} /* 長い文字で列が広がって、横にはみ出さないように */
 @media (min-width:768px){.cols{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.cols>.section:first-child,.cols>div>.section:first-child{margin-top:0}}
 @media (min-width:1024px){.cols.home{grid-template-columns:1.15fr 1fr;gap:24px}}
 
