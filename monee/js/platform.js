@@ -57,7 +57,7 @@ function confirmDialog({title,body,ok='OK',danger=false,typeWord=null}){
   });
 }
 function busy(btn,on,label){if(!btn)return;if(on){btn.dataset.l=btn.innerHTML;btn.disabled=true;btn.innerHTML=`${ic('loader','sm spin')}${label||'保存中…'}`}else{btn.disabled=false;if(btn.dataset.l)btn.innerHTML=btn.dataset.l}}
-const emptyState=(icon,t,d,action='')=>`<div class="empty">${`<div class="ic">${ic(icon,'lg')}</div>`}<div class="t">${t}</div><div style="font-size:13px">${d}</div>${action?`<div style="margin-top:14px">${action}</div>`:''}</div>`;
+const emptyState=(icon,t,d,action='')=>`<div class="empty"><div class="edot">${dotSVG('calm',56,0)}</div><div class="t">${t}</div><div class="d">${d}</div>${action?`<div style="margin-top:14px">${action}</div>`:''}</div>`;
 const catIcon=c=>`<span class="cat-ic" style="background:${esc(c.color)}" aria-hidden="true">${esc((c.name||'?').slice(0,1))}</span>`;
 
 /* ================= Nav ================= */
@@ -101,6 +101,6 @@ function fatalView(){
   const msg=S.fatal==='nodb'?'データの保存先に接続できませんでした。Claudeにサインインした状態でこのページを開いているか確認してください。':S.fatal==='revoked'?'このページへのアクセスが変更されました。':'データを読み込めませんでした。少し時間をおいてから開き直してください。';
   return `<div class="topbar"><span class="logo">monee.</span></div><div class="card enter">${emptyState('cloudoff','接続できません',msg)}</div>`;
 }
-const skeleton=()=>`<div class="stack"><div class="sk" style="height:150px;border-radius:20px"></div><div class="grid2"><div class="sk" style="height:84px"></div><div class="sk" style="height:84px"></div></div><div class="sk" style="height:180px;border-radius:20px"></div></div>`;
+const skeleton=()=>`<div class="stack"><div class="sk" style="height:150px;border-radius:22px"></div><div class="grid2"><div class="sk" style="height:84px"></div><div class="sk" style="height:84px"></div></div><div class="sk" style="height:180px;border-radius:22px"></div></div>`;
 const slowNote=()=>S.slow?`<div class="notice warn" style="margin-bottom:14px">${ic('cloudoff')}<div>データの読み込みに時間がかかっています。表示が最新でない可能性があります。</div></div>`:'';
 

@@ -27,7 +27,7 @@ function detailSheet(id){
   const c=catBy(t.category);const its=t.items||[];
   const statusTxt=STATUS_L[t.status]||'確定';
   const html=`${sheetHead(t.merchant||TYPE_L[t.type])}
-  <div class="row" style="margin-bottom:16px">${t.type==='transfer'?'':catIcon(c)}<div style="flex:1;min-width:0"><div class="big num" style="font-size:30px">${syen(t.amount,t.type==='income'?1:t.type==='transfer'?0:-1)}</div>${toInt(t.refunded)?`<div class="sub num">返金 ${yen(t.refunded)} ／ 実質 ${yen(toInt(t.amount)-toInt(t.refunded))}</div>`:''}</div><span class="pill ${t.status==='draft'?'warn':t.status&&t.status!=='confirmed'?'gray':''}">${statusTxt}</span></div>
+  <div class="row" style="margin-bottom:16px">${t.type==='transfer'?'':catIcon(c)}<div style="flex:1;min-width:0"><div class="big num" style="font-size:28px">${syen(t.amount,t.type==='income'?1:t.type==='transfer'?0:-1)}</div>${toInt(t.refunded)?`<div class="sub num">返金 ${yen(t.refunded)} ／ 実質 ${yen(toInt(t.amount)-toInt(t.refunded))}</div>`:''}</div><span class="pill ${t.status==='draft'?'warn':t.status&&t.status!=='confirmed'?'gray':''}">${statusTxt}</span></div>
   <dl class="kv"><dt>種類</dt><dd>${TYPE_L[t.type]||'—'}</dd><dt>日時</dt><dd>${fmtDay(t.date)}${t.time?' '+esc(t.time):''}</dd>${t.type!=='transfer'?`<dt>カテゴリ</dt><dd>${esc(c.name)}</dd>`:''}<dt>${t.type==='transfer'?'移動':'支払い方法'}</dt><dd>${esc(t.method||'—')}${t.type==='transfer'?' → '+esc(t.toMethod||'—'):''}</dd>${t.note?`<dt>メモ</dt><dd>${esc(t.note)}</dd>`:''}<dt>記録元</dt><dd>${esc(SRC_L[t.source]||'手入力')}</dd></dl>
   ${t.type==='expense'&&live(t)?`<div style="margin-top:16px"><div class="label" style="margin-bottom:2px">買ってよかった？</div><div class="feels" style="margin-top:6px">${feelButtons(t)}</div></div>`:''}
   ${optCall('detailExtra',t).join('')}
