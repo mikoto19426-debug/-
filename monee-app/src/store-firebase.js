@@ -55,6 +55,19 @@
     if(e.target.closest('#lg-switch')){G.mode=G.mode==='login'?'register':'login';G.err='';G.info='';render();return}
     if(e.target.closest('#lg-reset')){G.email=$('#lg-email')?.value.trim()||G.email;if(!G.email){G.err='メールアドレスを入れてから押してください。';render();return}
       try{await auth.sendPasswordResetEmail(G.email);G.err='';G.info='パスワードを決め直すメールを送りました。';}catch(err){G.err=authMsg(err)}render();return}
+    if(e.target.closest('#lg-delete')){ // アカウント削除：本人の記録をすべて消してから、アカウントを消す
+      if(!await confirmDialog({title:'アカウントを削除',body:'記録・がまん貯金・0円の日・設定と、このアカウントをすべて消します。元に戻せません。必要なら先に「データを書き出す」で保存してください。',ok:'すべて削除',danger:true,typeWord:'削除'}))return;
+      const u=auth.currentUser;if(!u)return;const base=`users/${u.uid}/`;toast('削除しています…');
+      try{
+        for(const c of ['txns','skips','days','inbox']){const qs=await fs.collection(base+c).get();for(const d of qs.docs)await d.ref.delete()}
+        await fs.doc(base+'config/settings').delete();
+        await u.delete();location.reload();
+      }catch(err){
+        if(err?.code==='auth/requires-recent-login'){toast('安全のため、もう一度ログインしてから削除してください',{err:true});setTimeout(async()=>{await auth.signOut();location.reload()},1800)}
+        else toast('削除できませんでした。ネットにつながっているか確かめて、もう一度試してください',{err:true});
+      }
+      return;
+    }
     if(e.target.closest('#lg-logout')){if(await confirmDialog({title:'ログアウトしますか？',body:'この端末からはログアウトします。記録はアカウントに残っています。',ok:'ログアウト'})){await auth.signOut();location.reload()}}
   });
 
@@ -64,7 +77,7 @@
       if(u&&!opened){opened=true;S.gate=null;S.account={email:u.email||''};G.busy=false;res({db:makeDb(u.uid),user:{can:async()=>true}})}
       else if(!u){S.gate=gateView;render()}
     })})},
-    settingsRows(){return S.account?`<button class="tx" id="lg-logout"><span class="cat-ic" style="background:var(--primary-light);color:var(--primary)">${ic('user','sm')}</span><span class="mid"><span class="t1" style="display:block">ログイン中のアカウント</span><span class="t2"><span>${esc(S.account.email)}</span></span></span><span class="sub">ログアウト</span></button>`:''},
+    settingsRows(){return S.account?`<button class="tx" id="lg-logout"><span class="cat-ic" style="background:var(--primary-light);color:var(--primary)">${ic('user','sm')}</span><span class="mid"><span class="t1" style="display:block">ログイン中のアカウント</span><span class="t2"><span>${esc(S.account.email)}</span></span></span><span class="sub">ログアウト</span></button>${window.MONEE_WEB?`<a class="tx" href="privacy.html"><span class="cat-ic" style="background:var(--primary-light);color:var(--primary)">${ic('shield','sm')}</span><span class="mid"><span class="t1" style="display:block">プライバシーポリシー</span><span class="t2"><span>集める情報と保存場所</span></span></span>${ic('right','sm')}</a>`:''}<button class="tx" id="lg-delete"><span class="cat-ic" style="background:var(--danger-bg);color:var(--danger)">${ic('trash','sm')}</span><span class="mid"><span class="t1" style="display:block;color:var(--danger)">アカウントを削除</span><span class="t2"><span>記録とアカウントをすべて消す</span></span></span>${ic('right','sm')}</button>`:''},
     afterRender(){window.MONEE_WIDGET?.update?.()}, // ウィジェット用（段階B）
   };
 })();

@@ -493,3 +493,6 @@ button.fact{cursor:pointer}
 /* 入力シートの「決める」ボタンだけは濃く（どれを押すか迷わないように） */
 #q-save,#fsave,[data-act="gsave"],[data-act="gmoveok"],#ss-save,#op-save,[data-act="rsok"]{background:var(--text-primary);color:var(--surface);border-color:transparent;box-shadow:0 8px 16px -10px rgba(40,50,48,.5)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}
+/* 長い店名でも、注意の箱が横にはみ出さない */
+.notice>div{min-width:0}
+.notice .sub,.notice .check span{overflow-wrap:anywhere}

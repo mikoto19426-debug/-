@@ -5,6 +5,8 @@
   "description": "monee. をスマホアプリにする（Capacitor）。画面のコードは ../monee を共有する",
   "scripts": {
     "build": "node scripts/build-www.mjs",
+    "build:web": "node scripts/build-www.mjs --web",
+    "build:web-emulator": "node scripts/build-www.mjs --web --emulator",
     "emulators": "firebase emulators:start --only auth,firestore --project demo-monee",
     "test": "node tests/sync.js"
   },

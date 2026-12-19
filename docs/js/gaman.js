@@ -1,0 +1,56 @@
+"use strict";
+/* がまん貯金：買うのをやめた金額。実際に貯金箱や口座へ「移した」ときだけ貯金として数える。
+   status: pending=まだ移していない / moved=移した（古い記録で goalId があるものは移した扱い） */
+const gState=x=>x.status||(x.goalId?'moved':'pending');
+function skipTotals(from,to){
+  const o={amt:0,n:0,moved:0,pending:0,nPending:0};
+  for(const x of S.skips){if(!inRange(x,from,to))continue;const a=toInt(x.amount);o.amt+=a;o.n++;if(gState(x)==='moved')o.moved+=a;else{o.pending+=a;o.nPending++}}
+  return o;
+}
+const pendingSkips=()=>S.skips.filter(x=>gState(x)==='pending');
+function gamanSheet(){
+  const fv=favorites();
+  openSheet(`${sheetHead('がまんした')}<p class="sub" style="margin-top:0">買うのをやめたものを記録します。実際に貯金箱や口座へ移すまでは「まだ」として分けて数えます。</p>
+  <div class="stack" style="gap:14px">
+   ${fv.length?`<div><div class="label" style="margin-bottom:6px">いつものをがまん</div><div class="favs">${fv.map(t=>`<button type="button" class="fav" data-act="gpick" data-n="${esc(t.merchant)}" data-a="${toInt(t.amount)}">${catIcon(catBy(t.category))}<span style="min-width:0"><span class="fn ell" style="display:block">${esc(t.merchant)}</span><span class="fa num">${yen(t.amount)}</span></span></button>`).join('')}</div></div>`:''}
+   <label class="field"><span>がまんしたもの</span><input id="g-name" class="input" maxlength="40" list="dl-m" autocomplete="off" placeholder="例：コンビニのお菓子">${merchantDL()}</label>
+   <label class="field"><span>金額</span><div class="amount-wrap"><input id="g-amt" class="input amount-in num" inputmode="numeric" autocomplete="off" placeholder="0"></div></label>
+   <label class="check"><input type="checkbox" id="g-moved"><span>もう貯金箱や口座に移した</span></label>
+   <div id="g-err" class="sub" role="alert" style="color:var(--danger)"></div>
+   <button class="btn primary block" data-act="gsave" style="min-height:52px">${ic('piggy','sm')}記録する</button>
+  </div>`,{label:'がまんした'});
+  $('#g-name')?.focus();
+}
+async function saveGaman(btn){
+  const n=$('#g-name').value.trim(),a=toInt($('#g-amt').value),moved=$('#g-moved').checked;
+  if(a<=0){$('#g-err').textContent='金額を入力してください。';$('#g-amt').focus();return}
+  const id=uid();const now=new Date().toISOString();busy(btn,true);
+  try{
+    await S.db.collection('skips').doc(id).set({name:n||'がまん',amount:a,date:today(),status:moved?'moved':'pending',movedAt:moved?now:null,goalId:null,createdAt:now});
+    closeSheet();render();
+    toast(moved?`${yen(a)} を貯金に移しました`:`${yen(a)} のがまんを記録しました`,{undo:()=>S.db.collection('skips').doc(id).delete()});
+  }catch(e){busy(btn,false);toast(writeErr(e),{err:true})}
+}
+function gamanMoveSheet(){
+  const pend=pendingSkips();const sum=pend.reduce((a,x)=>a+toInt(x.amount),0);const goals=settings().goals;
+  if(!pend.length){toast('まだ移していないがまんはありません');return}
+  openSheet(`${sheetHead('貯金に移した')}<p style="margin-top:0">まだ移していないがまんが <b class="num">${pend.length}件・${yen(sum)}</b> あります。実際に貯金箱や口座へ移したら、ここで確定してください。</p>
+   <div class="stack" style="gap:14px">${goals.length?`<label class="field"><span>貯金の目標に足す（任意）</span><select id="gm-goal" class="input"><option value="">足さない</option>${goals.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('')}</select></label>`:''}
+   <button class="btn primary block" data-act="gmoveok" style="min-height:52px">${ic('check','sm')}<span class="num">${yen(sum)}</span> を移した</button></div>`,{narrow:true,label:'貯金に移した'});
+}
+async function confirmMove(btn){
+  const pend=pendingSkips();const sum=pend.reduce((a,x)=>a+toInt(x.amount),0);const gid=$('#gm-goal')?.value||'';const now=new Date().toISOString();
+  busy(btn,true);const before=pend.map(x=>{const o={...x};delete o.id;return [x.id,o]});let prevGoals=null;
+  try{
+    for(const [id,o] of before)await S.db.collection('skips').doc(id).set({...o,status:'moved',movedAt:now,goalId:gid||null});
+    if(gid){const st=settings();prevGoals=st.goals;await saveSettings({goals:st.goals.map(g=>g.id===gid?{...g,saved:toInt(g.saved)+sum}:g)})}
+    closeSheet();
+    toast(`${yen(sum)} を貯金に移しました`,{undo:async()=>{for(const [id,o] of before)await S.db.collection('skips').doc(id).set(o);if(prevGoals)await saveSettings({goals:prevGoals})}});
+  }catch(e){busy(btn,false);toast(writeErr(e),{err:true})}
+}
+function gamanList(){
+  const all=skipTotals('','');
+  openSheet(`${sheetHead('がまん貯金の記録')}<div style="margin-bottom:8px"><div><div class="label">これまでにがまんした金額</div><div class="num" style="font-size:28px;font-weight:600">${yen(all.amt)}</div><div class="sub num">貯金に移した ${yen(all.moved)}　まだ ${yen(all.pending)}</div></div></div>
+  <div>${S.skips.slice(0,60).map(x=>`<div class="between" style="padding:10px 0;border-bottom:1px solid var(--border)"><div style="min-width:0"><div class="ell" style="font-weight:500">${esc(x.name)}</div><div class="sub">${fmtDay(x.date)}　${gState(x)==='moved'?'移した':'まだ'}</div></div><div class="row" style="gap:4px;flex:none"><b class="num">${yen(x.amount)}</b><button class="iconbtn" data-act="gdel" data-id="${esc(x.id)}" aria-label="${esc(x.name)}を削除">${ic('trash','sm')}</button></div></div>`).join('')}</div>
+  <p class="sub" style="margin-bottom:0">削除しても、貯金の目標に足した金額はそのままです（設定の「貯金の目標」で直せます）。</p>`,{label:'がまん貯金の記録'});
+}

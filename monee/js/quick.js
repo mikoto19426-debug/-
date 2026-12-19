@@ -42,7 +42,7 @@ function quickSheet(p={}){
    <div class="qrow"><div class="chips" role="group" aria-label="日付" id="q-dates"></div><label class="sr-only" for="q-date">日付を選ぶ</label><input id="q-date" class="input qdate" type="date" value="${esc(q.date)}"><label class="sr-only" for="q-method">支払い方法</label><select id="q-method" class="input qmethod"><option value="">支払い方法</option>${settings().methods.map(x=>`<option ${q.method===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
    <div id="q-err" class="sub" role="alert" style="color:var(--neg)"></div>
    <button class="btn primary block" id="q-save" data-act="qsave" style="min-height:52px">記録する</button>
-   <div class="qother"><a href="#add-scan">${ic('camera','sm')}レシート</a><a href="#add-chat">${ic('chat','sm')}話して記録</a><button type="button" data-act="qmore">${ic('pencil','sm')}品目・メモ</button></div>
+   <div class="qother">${S.sample?`<a href="#add-scan">${ic('camera','sm')}レシート</a><a href="#add-chat">${ic('chat','sm')}話して記録</a>`:''}<button type="button" data-act="qmore">${ic('pencil','sm')}品目・メモ</button></div>
   </div>`,{label:'記録する'});
   S.q=q;drawQuick();$('#q-amount')?.focus();
 }

@@ -34,4 +34,15 @@ module.exports = ({ check, open, go, sleep, expect }) => {
     }
     return pg;
   });
+  check('長い店名でも、PC幅の手入力（重複の注意）が横にはみ出さない', async (b) => {
+    const pg = await open(b, { width: 1280 });
+    const m = 'い'.repeat(80);
+    await pg.evaluate((m) => saveTxn('long2', { type: 'expense', status: 'confirmed', amount: 4321, date: today(), merchant: m, category: 'food', items: [], note: '' }), m);
+    await sleep(150);
+    await go(pg, '#add-manual');
+    await pg.fill('#f-amount', '4321'); await pg.fill('#f-merchant', m); await sleep(150);
+    const w = await pg.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+    expect(w <= 1, `${w}px はみ出している`);
+    return pg;
+  });
 };
