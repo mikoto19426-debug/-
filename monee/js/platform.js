@@ -61,11 +61,11 @@ const emptyState=(icon,t,d,action='')=>`<div class="empty"><div class="eic">${ic
 const catIcon=c=>`<span class="cat-ic" style="background:${esc(c.color)}" aria-hidden="true">${esc((c.name||'?').slice(0,1))}</span>`;
 
 /* ================= Nav ================= */
-const NAV=[['home','ホーム','home'],['history','履歴','receipt'],['add','追加','plus'],['insights','ふりかえり','chart'],['settings','設定','settings']];
+const NAV=[['home','ホーム','home'],['history','履歴','receipt'],['add','記録','plus'],['insights','ふりかえり','chart'],['settings','設定','settings']];
 function navHTML(){
   const top=S.route.split('-')[0];
-  $('#bnav').innerHTML=NAV.map(([r,l,i])=>r==='add'?`<a href="#add" class="add" ${top==='add'?'aria-current="page"':''} aria-label="追加"><span class="fab">${ic('plus')}</span><span>${l}</span></a>`:`<a href="#${r}" ${top===r?'aria-current="page"':''}>${ic(i)}<span>${l}</span></a>`).join('');
-  $('#sidebar').innerHTML=`<div class="logo">monee.</div><div class="tagline">お金の記録と、ふりかえり。</div>`+NAV.filter(n=>n[0]!=='add').map(([r,l,i])=>`<a href="#${r}" ${top===r?'aria-current="page"':''}>${ic(i)}<span>${l}</span></a>`).join('')+`<a href="#add" class="addbtn" ${top==='add'?'aria-current="page"':''}>${ic('plus')}<span>記録する</span></a><div class="foot">データはこのページ専用の保存先にあり、共有しない限りあなたとClaudeだけが読めます。</div>`;
+  $('#bnav').innerHTML=NAV.map(([r,l,i])=>r==='add'?`<a href="#add" class="add" data-act="quick" ${top==='add'?'aria-current="page"':''} aria-label="記録する"><span class="fab">${ic('plus')}</span><span>${l}</span></a>`:`<a href="#${r}" ${top===r?'aria-current="page"':''}>${ic(i)}<span>${l}</span></a>`).join('');
+  $('#sidebar').innerHTML=`<div class="logo">monee.</div><div class="tagline">お金の記録と、ふりかえり。</div>`+NAV.filter(n=>n[0]!=='add').map(([r,l,i])=>`<a href="#${r}" ${top===r?'aria-current="page"':''}>${ic(i)}<span>${l}</span></a>`).join('')+`<a href="#add" class="addbtn" data-act="quick" ${top==='add'?'aria-current="page"':''}>${ic('plus')}<span>記録する</span></a><div class="foot">データはこのページ専用の保存先にあり、共有しない限りあなたとClaudeだけが読めます。</div>`;
 }
 
 /* ================= Render ================= */

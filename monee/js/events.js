@@ -7,7 +7,7 @@ document.addEventListener('click',async e=>{
   if(a==='scrim'||a==='cfscrim'){if(e.target===el){if(a==='cfscrim')$('#cfn')?.click();else closeSheet()}return}
   if(a==='close'){closeSheet();return}
   if(a==='detail'){detailSheet(id);return}
-  if(a==='quick'){quickSheet({});return}
+  if(a==='quick'){e.preventDefault();quickSheet({});return}
   if(a==='footprint'){footprintSheet();return}
   if(a==='copyremind'){try{await navigator.clipboard.writeText(el.dataset.v);toast('コピーしました')}catch(err){toast('コピーできませんでした。文を長押ししてコピーしてください',{err:true})}return}
   if(a==='gaman'){gamanSheet();return}

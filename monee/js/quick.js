@@ -34,17 +34,16 @@ function quickSheet(p={}){
   const type=p.type==='income'?'income':'expense';
   const q={type,amount:p.amount?String(toInt(p.amount)):'',merchant:p.merchant||'',category:p.category||'',method:'',date:p.date||today(),catAuto:false,dupAck:false};
   q.method=p.method||(type==='expense'?lastMethod(q.category):'');
-  openSheet(`${sheetHead('すばやく記録')}<div class="stack" style="gap:14px">
-   <div class="seg" role="group" aria-label="種類">${['expense','income'].map(k=>`<button type="button" aria-pressed="${q.type===k}" data-act="qtype" data-v="${k}">${TYPE_L[k]}</button>`).join('')}</div>
-   <label class="field"><span class="sr-only">金額</span><div class="amount-wrap"><input id="q-amount" class="input amount-in qamt num" inputmode="numeric" autocomplete="off" placeholder="0" enterkeyhint="done" value="${esc(q.amount)}"></div></label>
-   <div class="field"><span id="qcl">カテゴリ<span id="q-hint" class="hint"></span></span><div class="chips" id="q-cats" role="group" aria-labelledby="qcl"></div></div>
-   <label class="field"><span>店名・内容（任意）</span><input id="q-merchant" class="input" list="dl-m" maxlength="80" autocomplete="off" placeholder="例：スターバックス" value="${esc(q.merchant)}">${merchantDL()}</label>
-   <div class="grid2"><label class="field"><span>支払い方法</span><select id="q-method" class="input"><option value="">未選択</option>${settings().methods.map(x=>`<option ${q.method===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label><label class="field"><span>日付</span><input id="q-date" class="input" type="date" value="${esc(q.date)}"></label></div>
-   <div class="chips" role="group" aria-label="日付をすばやく選ぶ" id="q-dates"></div>
-   <div id="q-err" class="sub" role="alert" style="color:var(--danger)"></div>
-   <button class="btn primary block" id="q-save" data-act="qsave" style="min-height:52px">${ic('check','sm')}記録する</button>
-   <button class="link" data-act="qmore" style="align-self:center">${ic('pencil','sm')}品目やメモも入力する</button>
-  </div>`,{label:'すばやく記録'});
+  openSheet(`${sheetHead('記録する')}<div class="stack" style="gap:16px">
+   <div class="amount-wrap"><label for="q-amount" class="sr-only">金額</label><input id="q-amount" class="input amount-in qamt num" inputmode="numeric" autocomplete="off" placeholder="0" enterkeyhint="done" value="${esc(q.amount)}"></div>
+   <div class="seg seg-sm" role="group" aria-label="種類">${['expense','income'].map(k=>`<button type="button" aria-pressed="${q.type===k}" data-act="qtype" data-v="${k}">${TYPE_L[k]}</button>`).join('')}</div>
+   <div class="field"><span id="qcl" class="label">カテゴリ<span id="q-hint" class="hint"></span></span><div class="chips" id="q-cats" role="group" aria-labelledby="qcl"></div></div>
+   <label class="field"><span class="label">店名・内容</span><input id="q-merchant" class="input" list="dl-m" maxlength="80" autocomplete="off" placeholder="例：スターバックス" value="${esc(q.merchant)}">${merchantDL()}</label>
+   <div class="qrow"><div class="chips" role="group" aria-label="日付" id="q-dates"></div><label class="sr-only" for="q-date">日付を選ぶ</label><input id="q-date" class="input qdate" type="date" value="${esc(q.date)}"><label class="sr-only" for="q-method">支払い方法</label><select id="q-method" class="input qmethod"><option value="">支払い方法</option>${settings().methods.map(x=>`<option ${q.method===x?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+   <div id="q-err" class="sub" role="alert" style="color:var(--neg)"></div>
+   <button class="btn primary block" id="q-save" data-act="qsave" style="min-height:52px">記録する</button>
+   <div class="qother"><a href="#add-scan">${ic('camera','sm')}レシート</a><a href="#add-chat">${ic('chat','sm')}話して記録</a><button type="button" data-act="qmore">${ic('pencil','sm')}品目・メモ</button></div>
+  </div>`,{label:'記録する'});
   S.q=q;drawQuick();$('#q-amount')?.focus();
 }
 function drawQuick(){

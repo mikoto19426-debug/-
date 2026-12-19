@@ -1,8 +1,7 @@
 "use strict";
 /* ---------- Home ----------
    ホームは「今月の状況」「記録する」「今日の問いかけ」だけ。大きさの違う白い板を組み合わせて並べる（本人の参考画像）。
-   ①残り予算＋最近の支出（大）②今日（小）③連続（小）④記録する ⑤今日の問いかけ（あるときだけ）。お知らせは必要なときだけ上に1行。 */
-function greet(){const h=new Date().getHours();return h<5?'こんばんは':h<11?'おはようございます':h<18?'こんにちは':'こんばんは'}
+   ①残り予算＋最近の支出（大）②今日（小）③連続（小）④今日の問いかけ（あるときだけ）⑤いつもの。記録は下の＋から。お知らせは必要なときだけ上に1行。 */
 function budgetTile(){
   const st=settings();const m=rangeOf('month');const {exp}=totals(m.from,m.to);const mo=m.a.getMonth()+1;
   const recent=S.txns.filter(t=>inRange(t,m.from,m.to)&&netExpense(t)).slice(0,2);
@@ -16,7 +15,7 @@ function budgetTile(){
     <div class="between"><h2 class="label" id="bh">${over?`${mo}月は、予算をこえました`:`${mo}月、あと使えるのは`}</h2><span class="label num">${Math.round(pct)}%</span></div>
     <div class="big num"><span data-count="${Math.abs(left)}" data-key="budget-left">${yen(Math.abs(left))}</span>${over?'<span class="u">オーバー</span>':''}</div>
     <div class="barrow"><div class="bar" role="progressbar" aria-label="予算の使用率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.min(100,Math.round(pct))}" aria-valuetext="${Math.round(pct)}%"><i style="width:${clamp(pct,0,100)}%"></i></div><span class="sub num">/ ${yen(b)}</span></div>
-    <div class="sub">${!over&&left>0&&daysLeft>0?`1日あたり <span class="num">${yen(Math.floor(left/daysLeft))}</span>・残り${daysLeft}日`:''}</div>${!over?`<div class="sub ${pd>0?'pace-warn':''}">理想のペースより${pd>0?'多め':'少なめ'}</div>`:''}
+    <div class="sub ${pd>0&&!over?'pace-warn':''}">${!over&&left>0&&daysLeft>0?`1日 <span class="num">${yen(Math.floor(left/daysLeft))}</span> まで・残り${daysLeft}日${pd>0?'・ペース速め':''}`:''}</div>
     ${optCall('heroLine').join('')}
     ${rows}
   </section>`;
@@ -29,12 +28,10 @@ function streakTile(){
   const s=recordStats();
   return `<button class="tile t-streak enter" data-act="footprint" aria-label="${s.streak}日続けて記録中。記録の足あとを見る"><span class="label">連続</span><span class="mid-num num">${s.streak}<span class="u">日</span></span><span class="sub">記録の足あと</span></button>`;
 }
-function quickTile(){
+function favTile(){ // 記録は下の＋から。ここは「いつもの」をワンタップで
   const fv=favorites();
-  return `<section class="tile t-record quick enter" aria-labelledby="qh"><h2 class="label" id="qh">記録する</h2>
-  <div class="grid2"><button class="btn primary" data-act="quick">${ic('plus','sm')}金額を入れる</button><button class="btn ghost" data-act="gaman">${ic('piggy','sm')}がまんした</button></div>
-  <a class="link" href="#add-chat">${ic('chat','sm')}話して記録する</a>
-  ${fv.length?`<div><div class="label" style="margin-bottom:8px">いつもの</div><div class="favs">${fv.map(favBtn).join('')}</div></div>`:''}</section>`;
+  return `<section class="tile t-record enter" aria-labelledby="qh"><div class="between"><h2 class="label" id="qh">いつもの</h2><button class="link" data-act="gaman">${ic('piggy','sm')}がまんした</button></div>
+  ${fv.length?`<div class="favs">${fv.map(favBtn).join('')}</div>`:`<p class="sub" style="margin:0">同じ店・同じ金額を2回記録すると、ここからワンタップで記録できます。</p>`}</section>`;
 }
 function todayQuestion(){ // 問いかけは1つだけ。①昨日の記録 ②夕方以降の今日の記録 ③数日前の「買ってよかった？」
   const t0=today(),y=ymd(new Date(Date.now()-864e5)),first=firstRecordDate();
@@ -49,7 +46,7 @@ function todayQuestion(){ // 問いかけは1つだけ。①昨日の記録 ②�
 }
 function homeView(){
   const st=settings();const d=new Date();
-  const head=`<div class="topbar"><span class="logo">monee.</span></div><div class="greet"><div class="label">${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}）</div><h1 class="h">${greet()}${st.name?`、${esc(st.name)}さん`:''}</h1></div>`;
+  const head=`<div class="topbar"><span class="logo">monee.</span></div><div class="greet"><h1 class="label">${d.getMonth()+1}月${d.getDate()}日（${WD[d.getDay()]}）${st.name?`　${esc(st.name)}さん`:''}</h1></div>`;
   if(!ready()&&!S.txns.length)return head+slowNote()+skeleton();
-  return head+slowNote()+notesStrip()+`<div class="bento">${budgetTile()}${todayTile()}${streakTile()}${quickTile()}${todayQuestion()}</div>`;
+  return head+slowNote()+notesStrip()+`<div class="bento">${budgetTile()}${todayTile()}${streakTile()}${todayQuestion()}${favTile()}</div>`;
 }

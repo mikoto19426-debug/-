@@ -35,7 +35,7 @@ function expect(c, m) { if (!c) throw new Error(m); }
     expect(await until(() => pg.$('.bento').then(Boolean).then(async (x) => x && !(await pg.$('#loginform')))), 'ログイン後にホームが出ない');
   };
   const quickSave = async (pg, amount, merchant) => {
-    await pg.click('#view [data-act="quick"]'); await sleep(150);
+    await pg.click('[data-act="quick"] >> visible=true'); await sleep(150);
     await pg.fill('#q-amount', String(amount)); await pg.fill('#q-merchant', merchant); await sleep(50);
     if (!(await pg.evaluate(() => S.q.category))) await pg.click('#q-cats .chip >> nth=0');
     await pg.click('#q-save');

@@ -43,7 +43,7 @@ check('記録0件でもエラーなく開く', async (b) => {
 check('すばやく記録：全角数字・店名からカテゴリ推測・保存', async (b) => {
   const pg = await open(b);
   const before = await count(pg, 'txns');
-  await pg.click('[data-act="quick"] >> nth=0'); await sleep(100);
+  await pg.click('[data-act="quick"] >> visible=true'); await sleep(100);
   await pg.fill('#q-amount', '１２００'); await pg.fill('#q-merchant', 'ドトール'); await sleep(50);
   expect(await pg.evaluate(() => S.q.category) === 'cafe', 'カテゴリが推測されない');
   await pg.click('#q-save'); await sleep(150);

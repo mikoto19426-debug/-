@@ -472,4 +472,23 @@ body{font-feature-settings:"palt"} /* かなを詰めて、すっきり */
 .facts{list-style:none;margin:16px 0 0;padding:0}.facts li{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
 .stat3 .u{font-size:12px}
 
+/* ===== 構成の作り直し（簡潔に）：ふりかえりの合計・気づき、記録シート、履歴の絞り込み ===== */
+.sum-tile{margin-bottom:4px}
+.sum-tile .big{font-size:44px;font-weight:300;margin:8px 0 4px}
+.facts-list{display:flex;flex-direction:column}
+.fact{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:baseline;width:100%;padding:12px 0;border:0;border-bottom:1px solid var(--border);background:none;text-align:left;color:var(--text-primary);font-size:15px;min-height:44px}
+.fact .num{font-weight:500;text-align:right}
+.fact .sub{grid-column:1/-1;margin-top:2px}
+button.fact{cursor:pointer}
+.seg-sm{align-self:center;width:min(240px,100%)}.seg-sm button{min-height:36px;font-size:13px}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.qrow .chips{flex:1 1 auto}
+.qdate,.qmethod{width:auto;min-height:40px;padding:6px 10px;font-size:14px;flex:1 1 140px}
+.qother{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.qother a,.qother button{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:13px;color:var(--text-secondary);text-decoration:none;background:none;border:0;padding:0}
+.hfilter summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none;font-size:14px;color:var(--text-secondary)}
+.hfilter summary::-webkit-details-marker{display:none}
+.hfilter[open] summary{margin-bottom:8px}
+
+/* 入力シートの「決める」ボタンだけは濃く（どれを押すか迷わないように） */
+#q-save,#fsave,[data-act="gsave"],[data-act="gmoveok"],#ss-save,#op-save,[data-act="rsok"]{background:var(--text-primary);color:var(--surface);border-color:transparent;box-shadow:0 8px 16px -10px rgba(40,50,48,.5)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}

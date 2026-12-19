@@ -8,11 +8,11 @@ function historyView(){
    <label style="display:block;position:relative"><span class="sr-only">店名・品名・メモで検索</span><span style="position:absolute;left:12px;top:13px;color:var(--text-secondary)">${ic('search')}</span><input id="hq" class="input" style="padding-left:42px" type="search" placeholder="店名・品名・メモで検索" value="${esc(h.q)}"></label>
    <div class="chips" role="group" aria-label="期間">${[['month','今月'],['last','先月'],['3m','3か月'],['all','すべて'],['custom','期間指定']].map(([k,l])=>`<button class="chip" aria-pressed="${h.period===k}" data-act="hp" data-v="${k}">${l}</button>`).join('')}</div>
    ${h.period==='custom'?`<div class="grid2"><label class="field"><span>開始日</span><input id="hfrom" class="input" type="date" value="${esc(h.from)}"></label><label class="field"><span>終了日</span><input id="hto" class="input" type="date" value="${esc(h.to)}"></label></div>`:''}
-   <div class="grid2 hsel">
+   <details class="hfilter" ${h.type!=='all'||h.cat||h.method?'open':''}><summary>${ic('settings','sm')}絞り込み${[h.type!=='all',h.cat,h.method].filter(Boolean).length?`<span class="pill">${[h.type!=='all',h.cat,h.method].filter(Boolean).length}</span>`:''}</summary><div class="grid2 hsel">
     <label class="field"><span class="sr-only">種類</span><select id="htype" class="input"><option value="all">すべての種類</option>${['expense','income','transfer'].map(k=>`<option value="${k}" ${h.type===k?'selected':''}>${TYPE_L[k]}</option>`).join('')}</select></label>
     <label class="field"><span class="sr-only">カテゴリ</span><select id="hcat" class="input"><option value="">すべてのカテゴリ</option>${st.categories.map(c=>`<option value="${esc(c.id)}" ${h.cat===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select></label>
     <label class="field"><span class="sr-only">支払い方法</span><select id="hmethod" class="input"><option value="">すべての支払い方法</option>${st.methods.map(x=>`<option ${h.method===x?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
-   </div></div>`;
+   </div></details></div>`;
   if(!ready()&&!S.txns.length)return head+controls+`<div style="margin-top:16px">`+skeleton()+'</div>';
   const {from,to}=histRange();const q=norm(h.q);
   const list=S.txns.filter(t=>inRange(t,from,to)&&(h.type==='all'||t.type===h.type)&&(!h.cat||t.category===h.cat||(t.items||[]).some(i=>i.category===h.cat))&&(!h.method||t.method===h.method||t.toMethod===h.method)&&(!q||norm(t.merchant).includes(q)||norm(t.note).includes(q)||(t.items||[]).some(i=>norm(i.name).includes(q))));

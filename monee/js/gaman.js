@@ -8,17 +8,6 @@ function skipTotals(from,to){
   return o;
 }
 const pendingSkips=()=>S.skips.filter(x=>gState(x)==='pending');
-function jarSVG(){return ''} // 絵はやめた（金額と細いバーで見せる）
-const gamanBar=s=>s.amt?`<div class="gbar" role="img" aria-label="貯金に移した ${yen(s.moved)}、まだ ${yen(s.pending)}"><i style="width:${s.moved/s.amt*100}%"></i></div>`:'';
-function gamanCard(){
-  const m=rangeOf('month');const s=skipTotals(m.from,m.to),all=skipTotals('','');
-  const list=S.skips.filter(x=>inRange(x,m.from,m.to));
-  return `<div class="card sm gaman enter"><div class="row" style="gap:16px">${jarSVG(list)}<div style="flex:1;min-width:0"><div class="label">今月、がまんした金額</div><div class="num" style="font-size:28px;font-weight:600;line-height:1.25">${yen(s.amt)}</div>
-   ${gamanBar(s)}<div class="sub num">${all.n?`貯金に移した ${yen(s.moved)}　まだ ${yen(s.pending)}`:'買うのをやめたら「がまんした」。本当に貯金へ移したら「移した」で確定します。'}</div></div></div>
-   <div class="grid2" style="margin-top:12px"><button class="btn primary sm" data-act="gaman">${ic('piggy','sm')}がまんした</button>${all.nPending?`<button class="btn ghost sm" data-act="gmove">移した（<span class="num">${yen(all.pending)}</span>）</button>`:`<button class="btn ghost sm" data-act="gamanlist" ${all.n?'':'disabled'}>記録を見る</button>`}</div>
-   ${all.nPending&&all.n?`<button class="link" data-act="gamanlist" style="margin-top:4px">記録を見る${ic('right','sm')}</button>`:''}</div>`;
-}
-
 function gamanSheet(){
   const fv=favorites();
   openSheet(`${sheetHead('がまんした')}<p class="sub" style="margin-top:0">買うのをやめたものを記録します。実際に貯金箱や口座へ移すまでは「まだ」として分けて数えます。</p>
@@ -61,7 +50,7 @@ async function confirmMove(btn){
 }
 function gamanList(){
   const all=skipTotals('','');
-  openSheet(`${sheetHead('がまん貯金の記録')}<div class="row" style="gap:14px;margin-bottom:8px">${jarSVG(S.skips)}<div><div class="label">これまでにがまんした金額</div><div class="num" style="font-size:28px;font-weight:600">${yen(all.amt)}</div><div class="sub num">貯金に移した ${yen(all.moved)}　まだ ${yen(all.pending)}</div></div></div>
+  openSheet(`${sheetHead('がまん貯金の記録')}<div style="margin-bottom:8px"><div><div class="label">これまでにがまんした金額</div><div class="num" style="font-size:28px;font-weight:600">${yen(all.amt)}</div><div class="sub num">貯金に移した ${yen(all.moved)}　まだ ${yen(all.pending)}</div></div></div>
   <div>${S.skips.slice(0,60).map(x=>`<div class="between" style="padding:10px 0;border-bottom:1px solid var(--border)"><div style="min-width:0"><div class="ell" style="font-weight:500">${esc(x.name)}</div><div class="sub">${fmtDay(x.date)}　${gState(x)==='moved'?'移した':'まだ'}</div></div><div class="row" style="gap:4px;flex:none"><b class="num">${yen(x.amount)}</b><button class="iconbtn" data-act="gdel" data-id="${esc(x.id)}" aria-label="${esc(x.name)}を削除">${ic('trash','sm')}</button></div></div>`).join('')}</div>
   <p class="sub" style="margin-bottom:0">削除しても、貯金の目標に足した金額はそのままです（設定の「貯金の目標」で直せます）。</p>`,{label:'がまん貯金の記録'});
 }
